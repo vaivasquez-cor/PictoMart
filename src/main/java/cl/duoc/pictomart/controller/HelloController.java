@@ -1,4 +1,4 @@
-package cl.duoc.pictomart;
+package cl.duoc.pictomart.controller;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
