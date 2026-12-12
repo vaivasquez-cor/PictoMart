@@ -2,15 +2,15 @@ package cl.duoc.pictomart.model;
 
 public class Lapiz extends Material{
     public String mina;
-    public String es_acuarelable ;
+    public boolean esAcuarelable ;
 
     public Lapiz() {
     }
 
-    public Lapiz(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String mina, String es_acuarelable) {
+    public Lapiz(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String mina, boolean esAcuarelable) {
         super(codigo, nombre, marca, calidad, precio, stock, estado);
         this.mina = mina;
-        this.es_acuarelable = es_acuarelable;
+        this.esAcuarelable = esAcuarelable;
     }
 
     public String getMina() {
@@ -21,19 +21,19 @@ public class Lapiz extends Material{
         this.mina = mina;
     }
 
-    public String getEs_acuarelable() {
-        return es_acuarelable;
+    public boolean isEsAcuarelable() {
+        return esAcuarelable;
     }
 
-    public void setEs_acuarelable(String es_acuarelable) {
-        this.es_acuarelable = es_acuarelable;
+    public void setEsAcuarelable(boolean esAcuarelable) {
+        this.esAcuarelable = esAcuarelable;
     }
 
     @Override
     public String toString() {
         return super.toString()+"Lapiz{" +
                 "mina='" + mina + '\'' +
-                ", es_acuarelable='" + es_acuarelable + '\'' +
+                ", es_acuarelable='" + esAcuarelable + '\'' +
                 '}';
     }
 }
