@@ -181,11 +181,11 @@ public class MaterialRepository {
                 if(tipo.equals("LAPIZ")){
                     String mina=rs.getString(9);
                     boolean esAcuarelable=rs.getBoolean(10);
-                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,mina,esAcuarelable);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,tipo,estado,mina,esAcuarelable);
                 }else {
                     int ml=rs.getInt(11);
                     String tipoP=rs.getString(12);
-                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,ml,tipoP);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,tipo,estado,ml,tipoP);
 
                 }
                 materiales.add(m);
@@ -197,7 +197,7 @@ public class MaterialRepository {
             conexLocal.close();
         }return materiales;
     }
-    public Material obtenerMaterial(String codigo) throws SQLException {
+    public Material obtenerMaterial(String codigo) throws SQLException {//no guarda tipo
         Material m=null;
         try {
             conexLocal=new Conexion().getCone();
@@ -218,11 +218,11 @@ public class MaterialRepository {
                 if(tipo.equals("LAPIZ")){
                     String mina=rs.getString(9);
                     boolean esAcuarelable=rs.getBoolean(10);
-                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,mina,esAcuarelable);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,esAcuarelable);
                 }else {
                     int ml=rs.getInt(11);
                     String tipoP=rs.getString(12);
-                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,ml,tipoP);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
                 }
             }
         } catch (Exception ex) {
@@ -230,9 +230,76 @@ public class MaterialRepository {
             }finally {
             conexLocal.close();
             }return m ;
+    }
+    public Material obtenersoloLapiz(String tipo) throws SQLException {
+        Material m = null;
+        try {
+            conexLocal = new Conexion().getCone();
+            String sql = "SELECT * FROM material WHERE tipo=?";
+            PreparedStatement ps = conexLocal.prepareStatement(sql);
+            ps.setString(8, tipo);
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+                String codigo = rs.getString(1);
+                String nombre = rs.getString(2);
+                String marca = rs.getString(3);
+                String calidad = rs.getString(4);
+                double precio = rs.getDouble(5);
+                int stock = rs.getInt(6);
+                String estado = rs.getString(7);
 
+                //String tipo = rs.getString(8);
+                if (tipo.equals("LAPIZ")) {
+                    String mina = rs.getString(9);
+                    boolean esAcuarelable = rs.getBoolean(10);
+                    m = new Lapiz(codigo, nombre, marca, calidad, precio, stock, estado,tipo, mina, esAcuarelable);
+                }
+            }
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        } finally {
+            conexLocal.close();
+        }
+        return m;
+    }
 
+    public ArrayList<Material> obtenerMaterialesPrueba() throws SQLException {
+        ArrayList<Material> materiales = new ArrayList<>();
+        try {
+            conexLocal = new Conexion().getCone();
+            String sql="SELECT * FROM material RIGHT JOIN cliente ON material.FK_RUT_CLIENTE=cliente.RUT WHERE FK_RUT_CLIENTE=RUT";
+            PreparedStatement ps =conexLocal.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery();
+            while (rs.next()){
+                Material m;
+                String codigo=rs.getString(1);
+                String nombre=rs.getString(2);
+                String marca=rs.getString(3);
+                String calidad=rs.getString(4);
+                double precio=rs.getDouble(5);
+                int stock=rs.getInt(6);
+                String estado= rs.getString(7);
 
+                String tipo = rs.getString(8);
+                if(tipo.equals("LAPIZ")){
+                    String mina=rs.getString(9);
+                    boolean esAcuarelable=rs.getBoolean(10);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,esAcuarelable);
+                }else {
+                    int ml=rs.getInt(11);
+                    String tipoP=rs.getString(12);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
 
-    }}
+                }
+                materiales.add(m);
+            }
+
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        }finally {
+            conexLocal.close();
+        }return materiales;
+    }
+
+    }
 

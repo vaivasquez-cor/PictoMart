@@ -66,6 +66,10 @@ public class MaterialController {
     @FXML public RadioButton radioButtonPintura;
     @FXML public TextField textFieldBuscarM;
     @FXML public Button buttonBuscarT;
+    @FXML public Button buttonModificarM;
+    @FXML public Button buttonEliminarM;
+    @FXML public Button buttonListarT;
+    @FXML public TableView tableViewTablaMC2;
 
     @FXML
     public void initialize(){
@@ -88,18 +92,6 @@ public class MaterialController {
 
 
 
-        if(radioButtonLapiz.isSelected()){
-            labelMessage.setText("rojo");
-            tableColumnNombre.setText(tableColumnNombre.getText());
-
-
-        } else if (radioButtonPintura.isSelected()) {
-            labelMessage.setText("amarillo");
-
-        } else if (radioButtonTodos.isSelected()) {
-            labelMessage.setText("azul");
-        }
-
         comboBoxTm.setOnAction(event -> {
             String tm= String.valueOf(comboBoxTm.getValue());
             if("LAPIZ".equals(tm)){
@@ -116,6 +108,69 @@ public class MaterialController {
             }
         });
     }
+    public void paleta(){
+        if(radioButtonLapiz.isSelected()){
+            labelMessage.setText("amarillo");
+
+            String tipo=tableColumnTipo.getText();
+            try {
+                Material m = new MaterialRepository().obtenersoloLapiz(tipo);
+                if(m==null){
+                    mostrarMensaje("MATERIAL NO EXISTE");
+                    return;
+                }
+                textFieldCodigo.setText(m.getCodigo());
+                textFieldNombre.setText(m.getNombre());
+                textFieldMarca.setText(m.getMarca());
+                comboBoxC.getValue();
+                textFieldPrecio.setText(m.getPrecio()+"");
+                textFieldStock.setText(m.getStock()+"");
+                comboBoxEstado.getValue();
+                if (m instanceof Lapiz l){
+                    comboBoxTm.setValue("LAPIZ");
+                    comboBoxTipoMina.setValue(l.getMina());
+                    checkEsAcuarelable.setSelected(l.isEsAcuarelable());
+                }
+            } catch (Exception ex) {
+                mostrarMensaje(ex.getMessage());
+            }
+
+
+
+        } else if (radioButtonPintura.isSelected()) {
+            labelMessage.setText("azul");
+            tableViewTablaMC.setItems(null);
+
+        } else if (radioButtonTodos.isSelected()) {
+            labelMessage.setText("rojo");
+            cargarTabla();
+        }
+    }
+
+    public void buscarL() {
+        if(radioButtonLapiz.isPressed()){
+            try {
+                Material m = new MaterialRepository().obtenersoloLapiz("LAPIZ");
+                textFieldCodigo.setText(m.getCodigo());
+                textFieldNombre.setText(m.getNombre());
+                textFieldMarca.setText(m.getMarca());
+                comboBoxC.getValue();
+                textFieldPrecio.setText(m.getPrecio()+"");
+                textFieldStock.setText(m.getStock()+"");
+                comboBoxEstado.getValue();
+                if (m instanceof Lapiz l){
+                    comboBoxTm.setValue("LAPIZ");
+                    comboBoxTipoMina.setValue(l.mina);
+                    checkEsAcuarelable.setSelected(l.isEsAcuarelable());
+                }
+            } catch (Exception ex) {
+                mostrarMensaje(ex.getMessage());
+            }
+        }
+
+    }
+
+
 
     public void cargarTabla(){
         try {
@@ -132,7 +187,7 @@ public class MaterialController {
             tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
             tableColumnStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
             tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
-            tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));
+            tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));//
             tableColumnMina.setCellValueFactory(new PropertyValueFactory<>("mina"));
             tableColumnEsAc.setCellValueFactory(new PropertyValueFactory<>("esAcuarelable"));
             tableColumnMl.setCellValueFactory(new PropertyValueFactory<>("ml"));
@@ -140,7 +195,7 @@ public class MaterialController {
 
             //
             ObservableList<Cliente>data1=FXCollections.observableArrayList(new MaterialRepository().obtenerClientes());
-            ObservableList<Material> data = FXCollections.observableArrayList(new MaterialRepository().obtenerMateriales());
+            ObservableList<Material> data = FXCollections.observableArrayList(new MaterialRepository().obtenerMaterialesPrueba());
             //tableViewTablaMC.setItems(data1);
             tableViewTablaMC.setItems(data);
 
@@ -182,7 +237,7 @@ public class MaterialController {
     @FXML protected void registrarMaterial(){
         try {
             if (textFieldCodigo.getText().isBlank() || textFieldNombre.getText().isBlank() || textFieldMarca.getText().isBlank()
-            || comboBoxC.getValue()==null || textFieldPrecio.getText().isBlank() || textFieldStock.getText().isBlank()){
+            || comboBoxC.getValue()==null ||  textFieldStock.getText().isBlank()){
                 labelMessage.setText("Complete todos los campos obligatorios");
                 return;
             }
@@ -191,10 +246,11 @@ public class MaterialController {
             String marca=textFieldMarca.getText();
             String calidad=comboBoxC.getValue();
             double precio= Double.parseDouble(textFieldPrecio.getText());
-            if (precio<0){//eliminar
+            String estado=comboBoxEstado.getValue();
+            /*if (precio<0){//eliminar
                 labelMessage.setText("precio no puede ser menor a 0");
                 return;
-            }
+            }*/
             int stock= Integer.parseInt(textFieldStock.getText());
             if (stock<0){
                 labelMessage.setText("stock no puede ser un numero negativo");
@@ -226,7 +282,7 @@ public class MaterialController {
                     precio=precio+((ml-20)*60);
                 }
                 textFieldPrecio.setText(precio+"");
-                mat=new Pintura(codigo,nombre,marca,calidad,precio,stock,tipo,ml,tipoPintura);
+                mat=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoPintura);
 
             } else if (tipo.equals("Lapiz")) {
                 if (codigo.length()!=4 &&  !codigo.startsWith("L")){
@@ -252,7 +308,7 @@ public class MaterialController {
                     precio=precio+500;
                 }
                 textFieldPrecio.setText(precio+"");
-                mat=new Lapiz(codigo,nombre,marca,calidad,precio,stock,tipo, mina, esAcuarelable);
+                mat=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo, mina, esAcuarelable);
 
             }
             //inicio codigo
@@ -356,7 +412,7 @@ public class MaterialController {
                     precio = precio + ((ml - 20) * 60);
                 }
                 textFieldPrecio.setText(precio + "");
-                mat = new Pintura(codigo,nombre, marca, calidad, precio, stock, estado, ml, tipoPintura);
+                mat = new Pintura(codigo,nombre, marca, calidad, precio, stock, estado,tipo, ml, tipoPintura);
 
             } else if (tipo.equals("Lapiz")) {
                 /*if (codigo.length() != 4 && !codigo.startsWith("L")) {
@@ -382,7 +438,7 @@ public class MaterialController {
                     precio = precio + 500;
                 }
                 textFieldPrecio.setText(precio + "");
-                mat = new Lapiz(codigo, nombre, marca, calidad, precio, stock, tipo, mina, esAcuarelable);
+                mat = new Lapiz(codigo, nombre, marca, calidad, precio, stock,estado, tipo, mina, esAcuarelable);
 
             }
             boolean resp = new MaterialRepository().modificarMaterial(mat);
@@ -420,14 +476,12 @@ public class MaterialController {
             }
         }
 
-
-
     @FXML protected void buscarMaterial() {
         if(textFieldBuscarM.getText().isBlank()){
             labelMessage.setText("Seleccione un codigo a buscar");
             return;
         }
-        String codigo=textFieldBuscarM.getText().trim();
+        String codigo=textFieldBuscarM.getText();
         try {
             Material m = new MaterialRepository().obtenerMaterial(codigo);
             if(m==null){
@@ -443,7 +497,7 @@ public class MaterialController {
             comboBoxEstado.getValue();
             if (m instanceof Lapiz l){
                 comboBoxTm.setValue("LAPIZ");
-                comboBoxTipoMina.setValue(l.mina);
+                comboBoxTipoMina.setValue(l.getMina());
                 checkEsAcuarelable.setSelected(l.isEsAcuarelable());
             } else if (m instanceof Pintura p) {
                 textFieldMl.setText(p.getMl()+"");

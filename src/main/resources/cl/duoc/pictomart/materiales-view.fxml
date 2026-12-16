@@ -13,7 +13,7 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f3f0eb" height="623.0" layoutX="377.0" layoutY="75.0" stroke="BLACK" strokeType="INSIDE" width="1281.0" />
         <TabPane layoutX="386.0" layoutY="42.0" prefHeight="657.0" prefWidth="1267.0" style="-fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
             <tabs>
-                <Tab style="-fx-background-color: 8f77a5;" text="Cliente">
+                <Tab style="-fx-background-color: #8F77A5;" text="Cliente">
                     <content>
                         <Pane prefHeight="497.0" prefWidth="572.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
                             <children>
@@ -80,7 +80,7 @@
                     <content>
                         <Pane prefHeight="628.0" prefWidth="1128.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
                             <children>
-                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="503.0" prefWidth="1259.0">
+                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="141.0" prefWidth="1259.0">
                                     <columns>
                               <TableColumn fx:id="tableColumnRut" prefWidth="81.0" text="Rut" />
                               <TableColumn fx:id="tableColumnNombreC" prefWidth="71.0" text="Nombre" />
@@ -108,6 +108,23 @@
                         <Button fx:id="buttonEliminarM" layoutX="348.0" layoutY="35.0" mnemonicParsing="false" onAction="#eliminarMaterial" text="Eliminar" />
                                 <Button fx:id="buttonModificarM" layoutX="442.0" layoutY="36.0" mnemonicParsing="false" onAction="#modificarMaterial" text="Modificar" />
                         <Line endX="100.0" fill="#dad0d0" layoutX="636.0" layoutY="101.0" rotate="90.0" scaleX="10.0" startX="-100.0" stroke="#bcb2b2" />
+                        <TableView fx:id="tableViewTablaMC2" layoutY="287.0" prefHeight="141.0" prefWidth="1259.0">
+                           <columns>
+                              <TableColumn fx:id="tableColumnRut1" prefWidth="81.0" text="Rut" />
+                              <TableColumn fx:id="tableColumnCodigo1" prefWidth="49.0" text="Codigo" />
+                              <TableColumn fx:id="tableColumnNombre1" text="Nombre" />
+                              <TableColumn fx:id="tableColumnMarca1" prefWidth="84.0" text="Marca" />
+                              <TableColumn fx:id="tableColumnCalidad1" prefWidth="75.0" text="Calidad" />
+                              <TableColumn fx:id="tableColumnPrecio1" prefWidth="59.0" text="Precio" />
+                              <TableColumn fx:id="tableColumnStock1" prefWidth="61.0" text="Stock" />
+                              <TableColumn fx:id="tableColumnEstado1" prefWidth="74.0" text="Estado" />
+                              <TableColumn fx:id="tableColumnTipo1" prefWidth="76.0" text="Tipo" />
+                              <TableColumn fx:id="tableColumnMina1" prefWidth="55.0" text="Mina" />
+                              <TableColumn fx:id="tableColumnEsAc1" prefWidth="91.0" text="es_acuarelable" />
+                              <TableColumn fx:id="tableColumnMl1" prefWidth="56.0" text="ml" />
+                              <TableColumn fx:id="tableColumnTipoP1" prefWidth="82.0" text="TipoP" />
+                           </columns>
+                        </TableView>
                             </children>
                         </Pane>
                     </content>
@@ -128,14 +145,14 @@
          <rotationAxis>
             <Point3D x="10.0" z="1.0" />
          </rotationAxis></Line>
-      <RadioButton fx:id="radioButtonTodos" layoutX="194.0" layoutY="99.0" mnemonicParsing="false">
+      <RadioButton fx:id="radioButtonTodos" layoutX="194.0" layoutY="99.0" mnemonicParsing="false" onAction="#paleta" text="todos" textFill="#ff1616">
          <font>
             <Font size="21.0" />
          </font>
          <effect>
             <ColorAdjust brightness="0.24" saturation="1.0" />
          </effect></RadioButton>
-      <RadioButton fx:id="radioButtonLapiz" layoutX="245.0" layoutY="149.0" mnemonicParsing="false">
+      <RadioButton fx:id="radioButtonLapiz" layoutX="245.0" layoutY="149.0" mnemonicParsing="false" onAction="#paleta" text="lapices" textFill="#ff006f">
          <font>
             <Font size="21.0" />
          </font>
@@ -143,7 +160,7 @@
             <ColorAdjust brightness="0.35" contrast="-0.07" hue="0.31" saturation="1.0" />
          </effect>
       </RadioButton>
-      <RadioButton fx:id="radioButtonPintura" layoutX="194.0" layoutY="191.0" mnemonicParsing="false">
+      <RadioButton fx:id="radioButtonPintura" layoutX="194.0" layoutY="191.0" mnemonicParsing="false" onAction="#paleta" text="pinturas" textFill="#ff6300">
          <font>
             <Font size="21.0" />
          </font>

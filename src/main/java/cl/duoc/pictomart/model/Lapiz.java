@@ -7,8 +7,8 @@ public class Lapiz extends Material{
     public Lapiz() {
     }
 
-    public Lapiz(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String mina, boolean esAcuarelable) {
-        super(codigo, nombre, marca, calidad, precio, stock, estado);
+    public Lapiz(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado,String tipo, String mina, boolean esAcuarelable) {
+        super(codigo, nombre, marca, calidad, precio, stock, estado, tipo);
         this.mina = mina;
         this.esAcuarelable = esAcuarelable;
     }

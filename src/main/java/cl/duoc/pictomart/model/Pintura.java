@@ -7,8 +7,8 @@ public class Pintura extends Material {
     public Pintura() {
     }
 
-    public Pintura(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, int ml, String tipoP) {
-        super(codigo, nombre, marca, calidad, precio, stock, estado);
+    public Pintura(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado,String tipo, int ml, String tipoP) {
+        super(codigo, nombre, marca, calidad, precio, stock, estado, tipo);
         this.ml = ml;
         this.tipoP = tipoP;
     }

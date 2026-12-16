@@ -8,11 +8,12 @@ public abstract class Material {
     protected double precio;
     protected int stock;
     protected String estado;
+    protected String tipo;
 
     public Material() {
     }
 
-    public Material(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado) {
+    public Material(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String tipo) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.marca = marca;
@@ -20,6 +21,7 @@ public abstract class Material {
         this.precio = precio;
         this.stock = stock;
         this.estado = estado;
+        this.tipo=tipo;
     }
 
     public String getCodigo() {
@@ -78,6 +80,14 @@ public abstract class Material {
         this.estado = estado;
     }
 
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
+    }
+
     @Override
     public String toString() {
         return "Material{" +
@@ -88,6 +98,7 @@ public abstract class Material {
                 ", precio=" + precio +
                 ", stock=" + stock +
                 ", estado='" + estado + '\'' +
+                ", tipo='" + tipo + '\'' +
                 '}';
     }
 
