@@ -235,9 +235,10 @@ public class MaterialRepository {
         Material m = null;
         try {
             conexLocal = new Conexion().getCone();
-            String sql = "SELECT * FROM material WHERE tipo=?";
+            String sql = "SELECT * FROM material WHERE tipo= ?";
             PreparedStatement ps = conexLocal.prepareStatement(sql);
-            ps.setString(8, tipo);
+
+            //ps.setString(8, tipo);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
                 String codigo = rs.getString(1);

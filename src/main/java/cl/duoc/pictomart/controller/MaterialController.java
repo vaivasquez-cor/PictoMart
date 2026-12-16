@@ -147,28 +147,7 @@ public class MaterialController {
         }
     }
 
-    public void buscarL() {
-        if(radioButtonLapiz.isPressed()){
-            try {
-                Material m = new MaterialRepository().obtenersoloLapiz("LAPIZ");
-                textFieldCodigo.setText(m.getCodigo());
-                textFieldNombre.setText(m.getNombre());
-                textFieldMarca.setText(m.getMarca());
-                comboBoxC.getValue();
-                textFieldPrecio.setText(m.getPrecio()+"");
-                textFieldStock.setText(m.getStock()+"");
-                comboBoxEstado.getValue();
-                if (m instanceof Lapiz l){
-                    comboBoxTm.setValue("LAPIZ");
-                    comboBoxTipoMina.setValue(l.mina);
-                    checkEsAcuarelable.setSelected(l.isEsAcuarelable());
-                }
-            } catch (Exception ex) {
-                mostrarMensaje(ex.getMessage());
-            }
-        }
 
-    }
 
 
 

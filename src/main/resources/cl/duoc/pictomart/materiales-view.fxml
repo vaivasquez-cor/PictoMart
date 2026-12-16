@@ -62,7 +62,7 @@
                                 <TextField fx:id="textFieldNombre" layoutX="187.0" layoutY="154.0" />
                                 <TextField fx:id="textFieldMarca" layoutX="187.0" layoutY="231.0" />
                                 <TextField fx:id="textFieldStock" layoutX="198.0" layoutY="302.0" />
-                                <TextField fx:id="textFieldPrecio" disable="true" layoutX="426.0" layoutY="452.0" />
+                                <TextField fx:id="textFieldPrecio" layoutX="426.0" layoutY="452.0" />
                                 <CheckBox fx:id="checkEsAcuarelable" layoutX="1069.0" layoutY="171.0" mnemonicParsing="false" text="CheckBox" />
                                 <ComboBox fx:id="comboBoxEstado" layoutX="232.0" layoutY="563.0" prefWidth="150.0" />
                                 <ComboBox fx:id="comboBoxTm" layoutX="204.0" layoutY="376.0" prefWidth="150.0" />
