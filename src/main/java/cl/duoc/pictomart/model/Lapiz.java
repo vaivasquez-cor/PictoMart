@@ -7,8 +7,8 @@ public class Lapiz extends Material{
     public Lapiz() {
     }
 
-    public Lapiz(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado,String tipo, String mina, boolean esAcuarelable) {
-        super(codigo, nombre, marca, calidad, precio, stock, estado, tipo);
+    public Lapiz(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String tipo, Cliente cliente, String mina, boolean esAcuarelable) {
+        super(codigo, nombre, marca, calidad, precio, stock, estado, tipo, cliente);
         this.mina = mina;
         this.esAcuarelable = esAcuarelable;
     }
@@ -35,5 +35,10 @@ public class Lapiz extends Material{
                 "mina='" + mina + '\'' +
                 ", es_acuarelable='" + esAcuarelable + '\'' +
                 '}';
+    }
+
+    @Override
+    public double calcularPrecio() {
+        return super.precio=1500;
     }
 }

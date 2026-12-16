@@ -58,11 +58,17 @@ public class MaterialRepository {
             ps.setInt(6, m.getStock());
             ps.setString(7, m.getEstado());
             if (m instanceof Lapiz l) {
-                ps.setString(8, l.getMina());
-                ps.setBoolean(9, l.isEsAcuarelable());
+                ps.setString(8,"LAPIZ");
+                ps.setString(9, l.getMina());
+                ps.setBoolean(10, l.isEsAcuarelable());
+                ps.setNull(11, Types.INTEGER);
+                ps.setNull(12,Types.VARCHAR);
             } else if (m instanceof Pintura p) {
-                ps.setInt(8, p.getMl());
-                ps.setString(9, p.getTipoP());
+                ps.setString(8,"PINTURA");
+                ps.setNull(9, Types.VARCHAR);
+                ps.setNull(10,Types.BOOLEAN );
+                ps.setInt(11, p.getMl());
+                ps.setString(12, p.getTipoP());
             }
             int i = ps.executeUpdate();
             if (i == 1) {
@@ -91,14 +97,14 @@ public class MaterialRepository {
             ps.setInt(5,m.getStock());
             ps.setString(6,m.getEstado());
             if(m instanceof Pintura p){
-                ps.setString(7,"PINTURA");
+                ps.setString(7,"PINTURA");//tipo
                 ps.setNull(8, Types.VARCHAR);
                 ps.setNull(9,Types.BOOLEAN);
                 ps.setInt(10,p.getMl());
                 ps.setString(11,p.getTipoP());
 
             }else if (m instanceof Lapiz l){
-                ps.setString(7,"LAPIZ");
+                ps.setString(7,"LAPIZ");//tipo
                 ps.setString(8,l.getMina());
                 ps.setBoolean(9,l.isEsAcuarelable());
                 ps.setNull(10,Types.INTEGER);
@@ -197,7 +203,7 @@ public class MaterialRepository {
             conexLocal.close();
         }return materiales;
     }
-    public Material obtenerMaterial(String codigo) throws SQLException {//no guarda tipo
+    public Material obtenerMaterial(String codigo) throws SQLException {
         Material m=null;
         try {
             conexLocal=new Conexion().getCone();

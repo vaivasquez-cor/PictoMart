@@ -1,5 +1,7 @@
 package cl.duoc.pictomart.model;
 
+
+
 public abstract class Material {
     protected String codigo ;
     protected String nombre;
@@ -9,11 +11,12 @@ public abstract class Material {
     protected int stock;
     protected String estado;
     protected String tipo;
+    protected Cliente cliente;
 
     public Material() {
     }
 
-    public Material(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String tipo) {
+    public Material(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String tipo, Cliente cliente) {
         this.codigo = codigo;
         this.nombre = nombre;
         this.marca = marca;
@@ -21,7 +24,8 @@ public abstract class Material {
         this.precio = precio;
         this.stock = stock;
         this.estado = estado;
-        this.tipo=tipo;
+        this.tipo = tipo;
+        this.cliente = cliente;
     }
 
     public String getCodigo() {
@@ -88,6 +92,14 @@ public abstract class Material {
         this.tipo = tipo;
     }
 
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
+    }
+
     @Override
     public String toString() {
         return "Material{" +
@@ -99,8 +111,9 @@ public abstract class Material {
                 ", stock=" + stock +
                 ", estado='" + estado + '\'' +
                 ", tipo='" + tipo + '\'' +
+                ", cliente=" + cliente +
                 '}';
     }
 
-    //public abstract  ();
+    public abstract double calcularPrecio ();
 }

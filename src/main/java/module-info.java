@@ -7,6 +7,7 @@ module cl.duoc.pictomart {
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
     requires java.desktop;
+    requires mysql.connector.j;
 
     opens cl.duoc.pictomart to javafx.fxml;
     exports cl.duoc.pictomart;

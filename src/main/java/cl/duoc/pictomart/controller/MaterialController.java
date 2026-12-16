@@ -69,7 +69,7 @@ public class MaterialController {
     @FXML public Button buttonModificarM;
     @FXML public Button buttonEliminarM;
     @FXML public Button buttonListarT;
-    @FXML public TableView tableViewTablaMC2;
+    //@FXML public TableView tableViewTablaMC2;
 
     @FXML
     public void initialize(){
@@ -163,10 +163,6 @@ public class MaterialController {
         }
     }
 
-
-
-
-
     public void cargarTabla(){
         try {
             tableColumnRut.setCellValueFactory(new PropertyValueFactory<>("rut"));
@@ -246,15 +242,19 @@ public class MaterialController {
                 labelMessage.setText("precio no puede ser menor a 0");
                 return;
             }*/
+
             int stock= Integer.parseInt(textFieldStock.getText());
             if (stock<0){
                 labelMessage.setText("stock no puede ser un numero negativo");
                 return;
             }
+            String fkrut=textFieldRut.getText();
 
-            Material mat = null;
+
+
             String tipo=comboBoxTm.getValue();
-            if (tipo.equals("Pintura")){
+            Material mat;
+                if (tipo.equals("PINTURA")){
                 if (codigo.length()!=3 && !codigo.startsWith("P")){
                     labelMessage.setText("Nooooo");
                     return;
@@ -276,10 +276,10 @@ public class MaterialController {
                 if (ml>20){
                     precio=precio+((ml-20)*60);
                 }
-                textFieldPrecio.setText(precio+"");
-                mat=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoPintura);
+                //textFieldPrecio.setText(precio+"");
+                mat=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,fkrut,ml,tipoPintura);
 
-            } else if (tipo.equals("Lapiz")) {
+            } else if (tipo.equals("LAPIZ")) {
                 if (codigo.length()!=4 &&  !codigo.startsWith("L")){
                     labelMessage.setText("Nooooo");
                     return;
@@ -291,20 +291,25 @@ public class MaterialController {
                     return;
                 }
                 boolean esAcuarelable=checkEsAcuarelable.isSelected();
+
                 precio=1500;
                 textFieldPrecio.setText("1500");
                 if (esAcuarelable){
                     //se le suman 10%
                     precio=precio*1.10;
-                }
-                if (mina.equals("Dura")){
+                } else if (mina.equals("DURA")) {
                     precio=precio-250;
-                }else {
+                }
+                 else if (mina.equals("CREMOSA")) {
                     precio=precio+500;
                 }
+
                 textFieldPrecio.setText(precio+"");
                 mat=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo, mina, esAcuarelable);
 
+            }else{
+                labelMessage.setText("Tipo de material no valido!");
+                return;
             }
             //inicio codigo
             boolean resp = new MaterialRepository().agregarMaterial(mat);
@@ -348,8 +353,6 @@ public class MaterialController {
                 mostrarMensaje("Cliente no registrado!!!");
             }
 
-
-
         } catch (Exception ex) {
             labelMessage.setText(ex.getMessage());
         }
@@ -377,14 +380,14 @@ public class MaterialController {
                 return;
             }
             String estado=comboBoxEstado.getValue();
-            /*if (estado.equals("ENVIADO")&&){
+            if (estado.equals("ENVIADO")) {
 
-            }*/
+            }
                 /*"STOCK TIENDA","ENVIADO","RECIBIDO","SIN STOCK"*/
 
             String tipo = comboBoxTm.getValue();
-            Material mat = null;
-            if (tipo.equals("Pintura")) {
+            Material mat;
+            if (tipo.equals("PINTURA")) {
                 /*if (codigo.length() != 3 && !codigo.startsWith("P")) {
                     labelMessage.setText("Nooooo");
                     return;
@@ -399,17 +402,17 @@ public class MaterialController {
                     labelMessage.setText("Seleccione un tipo de pintura");
                     return;
                 }
-                precio = 2.500;
+                /*precio = 2.500;
                 if (tipoPintura.equals("Oleo")) {
                     precio = precio * 1.20;
                 }
                 if (ml > 20) {
                     precio = precio + ((ml - 20) * 60);
-                }
-                textFieldPrecio.setText(precio + "");
+                }*/
+                //textFieldPrecio.setText(precio + "");
                 mat = new Pintura(codigo,nombre, marca, calidad, precio, stock, estado,tipo, ml, tipoPintura);
 
-            } else if (tipo.equals("Lapiz")) {
+            } else if (tipo.equals("LAPIZ")) {
                 /*if (codigo.length() != 4 && !codigo.startsWith("L")) {
                     labelMessage.setText("Nooooo");
                     return;
@@ -421,7 +424,7 @@ public class MaterialController {
                     return;
                 }
                 boolean esAcuarelable = checkEsAcuarelable.isSelected();
-                precio = 1500;
+                //precio = 1500;
                 textFieldPrecio.setText("1500");
                 if (esAcuarelable) {
                     //se le suman 10%
@@ -432,9 +435,11 @@ public class MaterialController {
                 } else {
                     precio = precio + 500;
                 }
-                textFieldPrecio.setText(precio + "");
+                //textFieldPrecio.setText(precio + "");
                 mat = new Lapiz(codigo, nombre, marca, calidad, precio, stock,estado, tipo, mina, esAcuarelable);
-
+            }else{
+                labelMessage.setText("Tipo de material no valido!");
+                return;
             }
             boolean resp = new MaterialRepository().modificarMaterial(mat);
             if (resp) {
