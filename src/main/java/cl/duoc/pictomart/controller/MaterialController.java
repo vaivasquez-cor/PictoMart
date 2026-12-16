@@ -114,23 +114,20 @@ public class MaterialController {
 
             String tipo=tableColumnTipo.getText();
             try {
-                Material m = new MaterialRepository().obtenersoloLapiz(tipo);
-                if(m==null){
-                    mostrarMensaje("MATERIAL NO EXISTE");
-                    return;
-                }
-                textFieldCodigo.setText(m.getCodigo());
-                textFieldNombre.setText(m.getNombre());
-                textFieldMarca.setText(m.getMarca());
-                comboBoxC.getValue();
-                textFieldPrecio.setText(m.getPrecio()+"");
-                textFieldStock.setText(m.getStock()+"");
-                comboBoxEstado.getValue();
-                if (m instanceof Lapiz l){
-                    comboBoxTm.setValue("LAPIZ");
-                    comboBoxTipoMina.setValue(l.getMina());
-                    checkEsAcuarelable.setSelected(l.isEsAcuarelable());
-                }
+                tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+                tableColumnNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+                tableColumnMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
+                tableColumnCalidad.setCellValueFactory(new PropertyValueFactory<>("calidad"));
+                tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+                tableColumnStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
+                tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+                tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));//
+                tableColumnMina.setCellValueFactory(new PropertyValueFactory<>("mina"));
+                tableColumnEsAc.setCellValueFactory(new PropertyValueFactory<>("esAcuarelable"));
+                ObservableList<Cliente>data1=FXCollections.observableArrayList(new MaterialRepository().obtenerClientes());
+                ObservableList<Material> data = FXCollections.observableArrayList(new MaterialRepository().obtenerMaterialesLapices());
+                //tableViewTablaMC.setItems(data1);
+                tableViewTablaMC.setItems(data);
             } catch (Exception ex) {
                 mostrarMensaje(ex.getMessage());
             }
@@ -139,7 +136,26 @@ public class MaterialController {
 
         } else if (radioButtonPintura.isSelected()) {
             labelMessage.setText("azul");
-            tableViewTablaMC.setItems(null);
+            tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
+            tableColumnNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
+            tableColumnMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
+            tableColumnCalidad.setCellValueFactory(new PropertyValueFactory<>("calidad"));
+            tableColumnPrecio.setCellValueFactory(new PropertyValueFactory<>("precio"));
+            tableColumnStock.setCellValueFactory(new PropertyValueFactory<>("stock"));
+            tableColumnEstado.setCellValueFactory(new PropertyValueFactory<>("estado"));
+            tableColumnTipo.setCellValueFactory(new PropertyValueFactory<>("tipo"));//
+            tableColumnMl.setCellValueFactory(new PropertyValueFactory<>("ml"));
+            tableColumnTipoP.setCellValueFactory(new PropertyValueFactory<>("tipoP"));
+
+            //
+            ObservableList<Material> data = null;
+            try {
+                data = FXCollections.observableArrayList(new MaterialRepository().obtenerMaterialesPinturas());
+            } catch (Exception ex) {
+                mostrarMensaje(ex.getMessage());
+            }
+            //tableViewTablaMC.setItems(data1);
+            tableViewTablaMC.setItems(data);
 
         } else if (radioButtonTodos.isSelected()) {
             labelMessage.setText("rojo");
@@ -174,7 +190,7 @@ public class MaterialController {
 
             //
             ObservableList<Cliente>data1=FXCollections.observableArrayList(new MaterialRepository().obtenerClientes());
-            ObservableList<Material> data = FXCollections.observableArrayList(new MaterialRepository().obtenerMaterialesPrueba());
+            ObservableList<Material> data = FXCollections.observableArrayList(new MaterialRepository().obtenerMateriales());
             //tableViewTablaMC.setItems(data1);
             tableViewTablaMC.setItems(data);
 

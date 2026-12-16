@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.effect.*?>
 <?import javafx.scene.layout.*?>
@@ -141,10 +140,6 @@
       <Circle fill="#ffe75c" layoutX="259.0" layoutY="165.0" radius="16.0" stroke="BLACK" strokeType="INSIDE" />
       <Circle fill="#388edd" layoutX="208.0" layoutY="207.0" radius="16.0" stroke="BLACK" strokeType="INSIDE" />
       <Ellipse fill="#eddec4" layoutX="104.0" layoutY="131.0" radiusX="21.0" radiusY="16.0" stroke="BLACK" strokeType="INSIDE" />
-      <Line endX="94.0" endY="22.0" layoutX="963.0" layoutY="14.0" startX="21.0" startY="22.0" translateX="32.0">
-         <rotationAxis>
-            <Point3D x="10.0" z="1.0" />
-         </rotationAxis></Line>
       <RadioButton fx:id="radioButtonTodos" layoutX="194.0" layoutY="99.0" mnemonicParsing="false" onAction="#paleta" text="todos" textFill="#ff1616">
          <font>
             <Font size="21.0" />
@@ -152,12 +147,12 @@
          <effect>
             <ColorAdjust brightness="0.24" saturation="1.0" />
          </effect></RadioButton>
-      <RadioButton fx:id="radioButtonLapiz" layoutX="245.0" layoutY="149.0" mnemonicParsing="false" onAction="#paleta" text="lapices" textFill="#ff006f">
+      <RadioButton fx:id="radioButtonLapiz" layoutX="245.0" layoutY="149.0" mnemonicParsing="false" onAction="#paleta" text="lapices" textFill="#ff0073">
          <font>
             <Font size="21.0" />
          </font>
          <effect>
-            <ColorAdjust brightness="0.35" contrast="-0.07" hue="0.31" saturation="1.0" />
+            <ColorAdjust brightness="0.3" hue="0.31" saturation="1.0" />
          </effect>
       </RadioButton>
       <RadioButton fx:id="radioButtonPintura" layoutX="194.0" layoutY="191.0" mnemonicParsing="false" onAction="#paleta" text="pinturas" textFill="#ff6300">

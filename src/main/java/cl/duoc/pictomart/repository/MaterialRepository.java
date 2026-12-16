@@ -264,11 +264,11 @@ public class MaterialRepository {
         return m;
     }
 
-    public ArrayList<Material> obtenerMaterialesPrueba() throws SQLException {
+    public ArrayList<Material> obtenerMaterialesLapices() throws SQLException {
         ArrayList<Material> materiales = new ArrayList<>();
         try {
             conexLocal = new Conexion().getCone();
-            String sql="SELECT * FROM material RIGHT JOIN cliente ON material.FK_RUT_CLIENTE=cliente.RUT WHERE FK_RUT_CLIENTE=RUT";
+            String sql="SELECT * FROM material";//RIGHT JOIN cliente ON material.FK_RUT_CLIENTE=cliente.RUT WHERE FK_RUT_CLIENTE=RUT
             PreparedStatement ps =conexLocal.prepareStatement(sql);
             ResultSet rs=ps.executeQuery();
             while (rs.next()){
@@ -286,13 +286,51 @@ public class MaterialRepository {
                     String mina=rs.getString(9);
                     boolean esAcuarelable=rs.getBoolean(10);
                     m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,esAcuarelable);
-                }else {
+                    materiales.add(m);
+                }/*else {
                     int ml=rs.getInt(11);
                     String tipoP=rs.getString(12);
                     m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
 
-                }
-                materiales.add(m);
+                }*/
+
+            }
+
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        }finally {
+            conexLocal.close();
+        }return materiales;
+    }
+    public ArrayList<Material> obtenerMaterialesPinturas() throws SQLException {
+        ArrayList<Material> materiales = new ArrayList<>();
+        try {
+            conexLocal = new Conexion().getCone();
+            String sql="SELECT * FROM material";//RIGHT JOIN cliente ON material.FK_RUT_CLIENTE=cliente.RUT WHERE FK_RUT_CLIENTE=RUT
+            PreparedStatement ps =conexLocal.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery();
+            while (rs.next()){
+                Material m;
+                String codigo=rs.getString(1);
+                String nombre=rs.getString(2);
+                String marca=rs.getString(3);
+                String calidad=rs.getString(4);
+                double precio=rs.getDouble(5);
+                int stock=rs.getInt(6);
+                String estado= rs.getString(7);
+
+                String tipo = rs.getString(8);
+                if(tipo.equals("PINTURA")){
+                    int ml=rs.getInt(11);
+                    String tipoP=rs.getString(12);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
+                    materiales.add(m);
+                }/*else {
+                    String mina=rs.getString(9);
+                    boolean esAcuarelable=rs.getBoolean(10);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,esAcuarelable);
+                }*/
+
             }
 
         } catch (Exception ex) {
