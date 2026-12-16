@@ -6,6 +6,7 @@ module cl.duoc.pictomart {
     requires com.dlsc.formsfx;
     requires org.kordamp.bootstrapfx.core;
     requires java.sql;
+    requires java.desktop;
 
     opens cl.duoc.pictomart to javafx.fxml;
     exports cl.duoc.pictomart;

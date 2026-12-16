@@ -6,10 +6,9 @@ import cl.duoc.pictomart.model.Material;
 import cl.duoc.pictomart.model.Pintura;
 import cl.duoc.pictomart.utils.Conexion;
 
-import java.sql.Connection;
-import java.sql.Date;
-import java.sql.PreparedStatement;
-import java.sql.SQLException;
+import java.sql.*;
+import java.time.LocalDate;
+import java.util.ArrayList;
 
 public class MaterialRepository {
     private Connection conexLocal;
@@ -26,7 +25,7 @@ public class MaterialRepository {
             String sql = "INSERT INTO cliente (rut,nombre,apellido,correo,domicilio,fechaOrden) VALUES(?,?,?,?,?,?)";
             PreparedStatement ps = conexLocal.prepareStatement(sql);
             ps.setString(1, c.getRut());
-            ps.setString(2, c.getNombre());
+            ps.setString(2, c.getNombreC());
             ps.setString(3, c.getApellido());
             ps.setString(4, c.getCorreo());
             ps.setString(5, c.getDomicilio());
@@ -79,7 +78,7 @@ public class MaterialRepository {
         return resp;
     }
 
-    public boolean modificarMaterial(Material m) {
+    public boolean modificarMaterial(Material m) throws SQLException {
         boolean resp = false;
         try {
             conexLocal = new Conexion().getCone();
@@ -88,10 +87,152 @@ public class MaterialRepository {
             ps.setString(1,m.getNombre());
             ps.setString(2,m.getMarca());
             ps.setString(3,m.getCalidad());
-        } catch (SQLException e) {
-            throw new RuntimeException(e);
-        }
+            ps.setDouble(4,m.getPrecio());
+            ps.setInt(5,m.getStock());
+            ps.setString(6,m.getEstado());
+            if(m instanceof Pintura p){
+                ps.setString(7,"PINTURA");
+                ps.setNull(8, Types.VARCHAR);
+                ps.setNull(9,Types.BOOLEAN);
+                ps.setInt(10,p.getMl());
+                ps.setString(11,p.getTipoP());
 
+            }else if (m instanceof Lapiz l){
+                ps.setString(7,"LAPIZ");
+                ps.setString(8,l.getMina());
+                ps.setBoolean(9,l.isEsAcuarelable());
+                ps.setNull(10,Types.INTEGER);
+                ps.setNull(11,Types.VARCHAR);
+            }
+            ps.setString(12,m.getCodigo());
+            int i = ps.executeUpdate();
+            if(i==1){
+                resp = true;
+            }
+        } catch (Exception ex) {
+            System.err.println( ex.getMessage() );
+        }finally {
+            conexLocal.close();
+        }return resp;
     }
-}
+    public boolean eliminarMaterial(String codigo) throws SQLException {
+        boolean resp = false;
+        try{
+            conexLocal=new Conexion().getCone();
+            String sql= "DELETE FROM material WHERE codigo=?";
+            PreparedStatement ps = conexLocal.prepareStatement(sql);
+            ps.setString(1,codigo);
+            int i = ps.executeUpdate();
+            if(i==1){
+                resp = true;
+            }
+        } catch (Exception ex) {
+            System.err.println( ex.getMessage() );
+        }finally {
+        conexLocal.close();
+    }return resp;
+    }
+
+    public ArrayList<Cliente> obtenerClientes() throws SQLException {
+        ArrayList<Cliente> clientes=new ArrayList<>();
+        try {
+            conexLocal=new Conexion().getCone();
+            String sql="SELECT * FROM cliente";
+            PreparedStatement ps =conexLocal.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery();
+            while (rs.next()){
+                Cliente c;
+                String rut=rs.getString(1);
+                String nombreC=rs.getString(2);
+                String apellido=rs.getString(3);
+                String correo=rs.getString(4);
+                String domicilio=rs.getString(5);
+                LocalDate fechaOrden= rs.getDate(6).toLocalDate();
+                c= new Cliente(rut,nombreC,apellido,correo,domicilio,fechaOrden);
+                clientes.add(c);
+
+
+            }
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        }finally {
+            conexLocal.close();
+        }return clientes;
+    }
+
+    public ArrayList<Material> obtenerMateriales() throws SQLException {
+        ArrayList<Material> materiales = new ArrayList<>();
+        try {
+            conexLocal = new Conexion().getCone();
+            String sql="SELECT * FROM material";
+            PreparedStatement ps =conexLocal.prepareStatement(sql);
+            ResultSet rs=ps.executeQuery();
+            while (rs.next()){
+                Material m;
+                String codigo=rs.getString(1);
+                String nombre=rs.getString(2);
+                String marca=rs.getString(3);
+                String calidad=rs.getString(4);
+                double precio=rs.getDouble(5);
+                int stock=rs.getInt(6);
+                String estado= rs.getString(7);
+
+                String tipo = rs.getString(8);
+                if(tipo.equals("LAPIZ")){
+                    String mina=rs.getString(9);
+                    boolean esAcuarelable=rs.getBoolean(10);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,mina,esAcuarelable);
+                }else {
+                    int ml=rs.getInt(11);
+                    String tipoP=rs.getString(12);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,ml,tipoP);
+
+                }
+                materiales.add(m);
+            }
+
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+        }finally {
+            conexLocal.close();
+        }return materiales;
+    }
+    public Material obtenerMaterial(String codigo) throws SQLException {
+        Material m=null;
+        try {
+            conexLocal=new Conexion().getCone();
+            String sql="SELECT * FROM material WHERE codigo=?";
+            PreparedStatement ps =conexLocal.prepareStatement(sql);
+            ps.setString(1,codigo);
+            ResultSet rs=ps.executeQuery();
+            while (rs.next()){
+                //String codigo=rs.getString(1);
+                String nombre=rs.getString(2);
+                String marca=rs.getString(3);
+                String calidad=rs.getString(4);
+                double precio=rs.getDouble(5);
+                int stock=rs.getInt(6);
+                String estado= rs.getString(7);
+
+                String tipo = rs.getString(8);
+                if(tipo.equals("LAPIZ")){
+                    String mina=rs.getString(9);
+                    boolean esAcuarelable=rs.getBoolean(10);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,mina,esAcuarelable);
+                }else {
+                    int ml=rs.getInt(11);
+                    String tipoP=rs.getString(12);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,ml,tipoP);
+                }
+            }
+        } catch (Exception ex) {
+            System.err.println(ex.getMessage());
+            }finally {
+            conexLocal.close();
+            }return m ;
+
+
+
+
+    }}
 

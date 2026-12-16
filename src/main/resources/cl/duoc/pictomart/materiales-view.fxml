@@ -1,14 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.geometry.*?>
 <?import javafx.scene.control.*?>
+<?import javafx.scene.effect.*?>
 <?import javafx.scene.layout.*?>
 <?import javafx.scene.shape.*?>
+<?import javafx.scene.text.*?>
 
-<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="1280.0" style="-fx-background-color: EDDEC4;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.pictomart.controller.MaterialController">
+<Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="960.0" prefWidth="1672.0" style="-fx-background-color: EDDEC4;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="cl.duoc.pictomart.controller.MaterialController">
     <children>
-      <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#572305a5" height="639.0" layoutX="371.0" layoutY="70.0" stroke="BLACK" strokeType="INSIDE" width="722.0" />
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f3f0eb" height="623.0" layoutX="377.0" layoutY="75.0" stroke="BLACK" strokeType="INSIDE" width="714.0" />
-        <TabPane layoutX="386.0" layoutY="42.0" prefHeight="657.0" prefWidth="705.0" style="-fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
+      <Rectangle arcHeight="15.0" arcWidth="15.0" fill="#572305a5" height="635.0" layoutX="371.0" layoutY="70.0" stroke="BLACK" strokeType="INSIDE" width="1293.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#f3f0eb" height="623.0" layoutX="377.0" layoutY="75.0" stroke="BLACK" strokeType="INSIDE" width="1281.0" />
+        <TabPane layoutX="386.0" layoutY="42.0" prefHeight="657.0" prefWidth="1267.0" style="-fx-background-color: white;" tabClosingPolicy="UNAVAILABLE">
             <tabs>
                 <Tab style="-fx-background-color: 8f77a5;" text="Cliente">
                     <content>
@@ -18,19 +21,19 @@
                                 <Label layoutX="37.0" layoutY="160.0" text="Apellido" />
                                 <Label layoutX="37.0" layoutY="282.0" text="Correo" />
                                 <Label layoutX="37.0" layoutY="403.0" text="Domicilio" />
-                                <Label layoutX="401.0" layoutY="55.0" text="Fecha orden" />
-                                <DatePicker fx:id="datePickerOrden" layoutX="487.0" layoutY="51.0" />
+                                <Label layoutX="731.0" layoutY="55.0" text="Fecha orden" />
+                                <DatePicker fx:id="datePickerOrden" layoutX="815.0" layoutY="51.0" />
                                 <TextField fx:id="textFieldNombreC" layoutX="99.0" layoutY="51.0" />
                                 <TextField fx:id="textFieldApellido" layoutX="99.0" layoutY="156.0" />
                                 <TextField fx:id="textFieldCorreo" layoutX="99.0" layoutY="278.0" />
                                 <TextField fx:id="textFieldDomicilio" layoutX="111.0" layoutY="399.0" />
-                              <Label layoutX="445.0" layoutY="181.0" text="Rut" />
-                        <TextField fx:id="textFieldRut" layoutX="499.0" layoutY="177.0" />
-                        <Button fx:id="buttonRegistrarC" layoutX="481.0" layoutY="325.0" mnemonicParsing="false" onAction="#registrarCliente" text="Registrar" />
+                              <Label layoutX="777.0" layoutY="261.0" text="Rut" />
+                        <TextField fx:id="textFieldRut" layoutX="840.0" layoutY="257.0" />
+                        <Button fx:id="buttonRegistrarC" layoutX="892.0" layoutY="470.0" mnemonicParsing="false" onAction="#registrarCliente" text="Registrar" />
                         <Line endX="604.0" layoutX="101.0" layoutY="576.0" opacity="0.0" startX="-100.0" />
                         <Line endX="603.0" layoutX="102.0" layoutY="516.0" opacity="0.0" startX="-100.0" />
                         <Line endX="594.0" layoutX="110.0" layoutY="547.0" opacity="0.0" startX="-111.0" />
-                        <Line endX="-100.0" endY="618.0" layoutX="452.0" layoutY="10.0" opacity="0.13" startX="-100.0" startY="-10.0" />
+                        <Line endX="-100.0" endY="618.0" layoutX="452.0" layoutY="10.0" opacity="0.13" startX="-100.0" startY="-10.0" translateX="275.0" />
                         <Line endX="606.0" layoutX="98.0" layoutY="605.0" opacity="0.0" startX="-100.0" />
                         <Line endX="606.0" layoutX="99.0" layoutY="483.0" opacity="0.0" startX="-100.0" />
                         <Line endX="600.0" layoutX="101.0" layoutY="447.0" opacity="0.0" startX="-100.0" />
@@ -43,66 +46,110 @@
                     <content>
                         <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
                             <children>
-                                <Label layoutX="30.0" layoutY="54.0" text="Codigo" />
-                                <Label layoutX="30.0" layoutY="127.0" text="Nombre" />
-                                <Label layoutX="30.0" layoutY="206.0" text="Marca" />
+                                <Label layoutX="179.0" layoutY="55.0" text="Codigo" />
+                                <Label layoutX="182.0" layoutY="127.0" text="Nombre" />
+                                <Label layoutX="188.0" layoutY="206.0" text="Marca" />
                                 <Label layoutX="14.0" layoutY="418.0" text="Calidad" />
-                                <Label layoutX="184.0" layoutY="427.0" text="Precio" />
-                                <Label layoutX="32.0" layoutY="276.0" text="Stock" />
-                                <Label layoutX="108.0" layoutY="537.0" text="Estado" />
-                                <Label layoutX="381.0" layoutY="198.0" text="ml" />
-                                <Label layoutX="374.0" layoutY="110.0" text="Tipo de pintura" />
-                                <Label layoutX="388.0" layoutY="285.0" text="Mina" />
-                                <Label layoutX="374.0" layoutY="376.0" text="Es acuarelable?" />
-                                <Label layoutX="121.0" layoutY="338.0" text="Tipo de material" />
-                                <TextField fx:id="textFieldCodigo" layoutX="30.0" layoutY="71.0" />
-                                <TextField fx:id="textFieldNombre" layoutX="30.0" layoutY="154.0" />
-                                <TextField fx:id="textFieldMarca" layoutX="30.0" layoutY="230.0" />
-                                <TextField fx:id="textFieldStock" layoutX="34.0" layoutY="302.0" />
-                                <TextField fx:id="textFieldPrecio" disable="true" layoutX="184.0" layoutY="452.0" />
-                                <CheckBox fx:id="checkEsAcuarelable" layoutX="378.0" layoutY="410.0" mnemonicParsing="false" text="CheckBox" />
-                                <ComboBox fx:id="comboBoxEstado" layoutX="94.0" layoutY="563.0" prefWidth="150.0" />
-                                <ComboBox fx:id="comboBoxTm" layoutX="94.0" layoutY="372.0" prefWidth="150.0" />
-                                <ComboBox fx:id="comboBoxTipoP" layoutX="374.0" layoutY="142.0" prefWidth="150.0" />
-                                <ComboBox fx:id="comboBoxTipoMina" layoutX="380.0" layoutY="310.0" prefWidth="150.0" />
-                                <TextField fx:id="textFieldMl" layoutX="375.0" layoutY="223.0" />
-                                <Button fx:id="buttonRegistrarM" layoutX="583.0" layoutY="480.0" mnemonicParsing="false" onAction="#registrarMaterial" text="Registrar" />
-                                <Button layoutX="581.0" layoutY="439.0" mnemonicParsing="false" text="Modificar" />
+                                <Label layoutX="419.0" layoutY="427.0" text="Precio" />
+                                <Label layoutX="198.0" layoutY="274.0" text="Stock" />
+                                <Label layoutX="244.0" layoutY="536.0" text="Estado" />
+                                <Label layoutX="780.0" layoutY="127.0" text="ml" />
+                                <Label layoutX="780.0" layoutY="46.0" text="Tipo de pintura" />
+                                <Label layoutX="1065.0" layoutY="38.0" text="Mina" />
+                                <Label layoutX="1065.0" layoutY="136.0" text="Es acuarelable?" />
+                                <Label layoutX="218.0" layoutY="338.0" text="Tipo de material" />
+                                <TextField fx:id="textFieldCodigo" layoutX="182.0" layoutY="71.0" />
+                                <TextField fx:id="textFieldNombre" layoutX="187.0" layoutY="154.0" />
+                                <TextField fx:id="textFieldMarca" layoutX="187.0" layoutY="231.0" />
+                                <TextField fx:id="textFieldStock" layoutX="198.0" layoutY="302.0" />
+                                <TextField fx:id="textFieldPrecio" disable="true" layoutX="426.0" layoutY="452.0" />
+                                <CheckBox fx:id="checkEsAcuarelable" layoutX="1069.0" layoutY="171.0" mnemonicParsing="false" text="CheckBox" />
+                                <ComboBox fx:id="comboBoxEstado" layoutX="232.0" layoutY="563.0" prefWidth="150.0" />
+                                <ComboBox fx:id="comboBoxTm" layoutX="204.0" layoutY="376.0" prefWidth="150.0" />
+                                <ComboBox fx:id="comboBoxTipoP" layoutX="780.0" layoutY="71.0" prefWidth="150.0" />
+                                <ComboBox fx:id="comboBoxTipoMina" layoutX="1053.0" layoutY="71.0" prefWidth="150.0" />
+                                <TextField fx:id="textFieldMl" layoutX="787.0" layoutY="154.0" />
+                                <Button fx:id="buttonRegistrarM" layoutX="962.0" layoutY="423.0" mnemonicParsing="false" onAction="#registrarMaterial" text="Registrar" />
                         <ComboBox fx:id="comboBoxC" layoutX="14.0" layoutY="452.0" prefWidth="150.0" />
-                        <Line endX="-39.5" endY="-109.0" layoutX="392.0" layoutY="109.0" opacity="0.12" startX="-39.5" startY="519.0" strokeMiterLimit="12.0" />
-                        <Line endX="122.5" endY="614.5" layoutX="232.0" layoutY="7.0" opacity="0.13" startX="121.0" startY="-7.5" />
+                        <Line endX="122.5" endY="614.5" layoutX="232.0" layoutY="7.0" opacity="0.13" startX="121.0" startY="-7.5" translateX="275.0" />
                             </children>
                         </Pane>
                     </content>
                 </Tab>
                 <Tab style="-fx-background-color: a9b5ac;" text="Material Registrado">
                     <content>
-                        <Pane prefHeight="200.0" prefWidth="200.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
+                        <Pane prefHeight="628.0" prefWidth="1128.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
                             <children>
-                                <TreeTableView layoutX="21.0" layoutY="75.0" prefHeight="538.0" prefWidth="664.0">
+                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="503.0" prefWidth="1259.0">
                                     <columns>
-                                              <TreeTableColumn prefWidth="75.0" text="C1" />
-                                        <TreeTableColumn prefWidth="75.0" text="C2" />
+                              <TableColumn fx:id="tableColumnRut" prefWidth="81.0" text="Rut" />
+                              <TableColumn fx:id="tableColumnNombreC" prefWidth="71.0" text="Nombre" />
+                              <TableColumn fx:id="tableColumnApellido" prefWidth="57.0" text="Apellido" />
+                              <TableColumn fx:id="tableColumnCorreo" prefWidth="55.0" text="Correo" />
+                              <TableColumn fx:id="tableColumnDomicilio" prefWidth="76.0" text="Domicilio" />
+                              <TableColumn fx:id="tableColumnFechaO" prefWidth="75.0" text="Fecha orden" />
+                                              <TableColumn fx:id="tableColumnCodigo" prefWidth="49.0" text="Codigo" />
+                                        <TableColumn fx:id="tableColumnNombre" text="Nombre" />
+                              <TableColumn fx:id="tableColumnMarca" prefWidth="84.0" text="Marca" />
+                              <TableColumn fx:id="tableColumnCalidad" prefWidth="75.0" text="Calidad" />
+                              <TableColumn fx:id="tableColumnPrecio" prefWidth="59.0" text="Precio" />
+                              <TableColumn fx:id="tableColumnStock" prefWidth="61.0" text="Stock" />
+                              <TableColumn fx:id="tableColumnEstado" prefWidth="74.0" text="Estado" />
+                              <TableColumn fx:id="tableColumnTipo" prefWidth="76.0" text="Tipo" />
+                              <TableColumn fx:id="tableColumnMina" prefWidth="55.0" text="Mina" />
+                              <TableColumn fx:id="tableColumnEsAc" prefWidth="91.0" text="es_acuarelable" />
+                              <TableColumn fx:id="tableColumnMl" prefWidth="56.0" text="ml" />
+                              <TableColumn fx:id="tableColumnTipoP" prefWidth="82.0" text="TipoP" />
                                     </columns>
-                                </TreeTableView>
-                                <Button layoutX="285.0" layoutY="34.0" mnemonicParsing="false" text="Eliminar" />
-                                <TextField layoutX="21.0" layoutY="34.0" />
-                                <Button layoutX="177.0" layoutY="34.0" mnemonicParsing="false" text="Buscar" />
+                                </TableView>
+                                <TextField fx:id="textFieldBuscarM" layoutX="21.0" layoutY="34.0" />
+                                <Button fx:id="buttonBuscarT" layoutX="177.0" layoutY="34.0" mnemonicParsing="false" onAction="#buscarMaterial" text="Buscar" />
+                        <Button fx:id="buttonListarT" layoutX="250.0" layoutY="34.0" mnemonicParsing="false" onAction="#listarTodoTMateriales" text="Listar" />
+                        <Button fx:id="buttonEliminarM" layoutX="348.0" layoutY="35.0" mnemonicParsing="false" onAction="#eliminarMaterial" text="Eliminar" />
+                                <Button fx:id="buttonModificarM" layoutX="442.0" layoutY="36.0" mnemonicParsing="false" onAction="#modificarMaterial" text="Modificar" />
+                        <Line endX="100.0" fill="#dad0d0" layoutX="636.0" layoutY="101.0" rotate="90.0" scaleX="10.0" startX="-100.0" stroke="#bcb2b2" />
                             </children>
                         </Pane>
                     </content>
                 </Tab>
             </tabs>
         </TabPane>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eddec4" height="43.0" layoutX="611.0" layoutY="27.0" stroke="TRANSPARENT" strokeType="INSIDE" width="487.0" />
-      <Label fx:id="labelMessage" layoutX="76.0" layoutY="674.0" text="Label" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eddec4" height="31.0" layoutX="611.0" layoutY="39.0" stroke="TRANSPARENT" strokeType="INSIDE" width="1044.0" />
+      <Label fx:id="labelMessage" layoutX="76.0" layoutY="674.0" text="-" textFill="#f27d7d" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eddec4" height="32.0" layoutX="386.0" layoutY="15.0" stroke="TRANSPARENT" strokeType="INSIDE" width="227.0" />
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="#eddec4" height="58.0" layoutX="363.0" layoutY="12.0" stroke="TRANSPARENT" strokeType="INSIDE" width="28.0" />
       <Ellipse fill="#864418fc" layoutX="154.0" layoutY="165.0" radiusX="130.0" radiusY="83.0" rotate="-2.3" stroke="BLACK" strokeType="INSIDE" />
-      <CubicCurve controlX1="52.81238555908203" controlX2="53.079463958740234" controlY1="-75.54835510253906" controlY2="32.319522857666016" endX="-22.344999313354492" endY="-4.059298038482666" fill="#eddec4" layoutX="45.0" layoutY="185.0" rotate="-2.3" startX="-21.484691619873047" startY="-34.802711486816406" stroke="BLACK" />
+      <CubicCurve controlX1="52.81238555908203" controlX2="53.079463958740234" controlY1="-75.54835510253906" controlY2="32.319522857666016" endX="-22.344999313354492" endY="-4.059298038482666" fill="#eddec4" layoutX="45.0" layoutY="185.0" rotate="-2.3" startX="-21.484691619873047" startY="-27.81092071533203" stroke="BLACK" />
       <Circle fill="#ff231f" layoutX="208.0" layoutY="115.0" radius="16.0" stroke="BLACK" strokeType="INSIDE" />
       <Circle fill="#ffe75c" layoutX="259.0" layoutY="165.0" radius="16.0" stroke="BLACK" strokeType="INSIDE" />
       <Circle fill="#388edd" layoutX="208.0" layoutY="207.0" radius="16.0" stroke="BLACK" strokeType="INSIDE" />
       <Ellipse fill="#eddec4" layoutX="104.0" layoutY="131.0" radiusX="21.0" radiusY="16.0" stroke="BLACK" strokeType="INSIDE" />
+      <Line endX="94.0" endY="22.0" layoutX="963.0" layoutY="14.0" startX="21.0" startY="22.0" translateX="32.0">
+         <rotationAxis>
+            <Point3D x="10.0" z="1.0" />
+         </rotationAxis></Line>
+      <RadioButton fx:id="radioButtonTodos" layoutX="194.0" layoutY="99.0" mnemonicParsing="false">
+         <font>
+            <Font size="21.0" />
+         </font>
+         <effect>
+            <ColorAdjust brightness="0.24" saturation="1.0" />
+         </effect></RadioButton>
+      <RadioButton fx:id="radioButtonLapiz" layoutX="245.0" layoutY="149.0" mnemonicParsing="false">
+         <font>
+            <Font size="21.0" />
+         </font>
+         <effect>
+            <ColorAdjust brightness="0.35" contrast="-0.07" hue="0.31" saturation="1.0" />
+         </effect>
+      </RadioButton>
+      <RadioButton fx:id="radioButtonPintura" layoutX="194.0" layoutY="191.0" mnemonicParsing="false">
+         <font>
+            <Font size="21.0" />
+         </font>
+         <effect>
+            <ColorAdjust brightness="0.33" hue="-0.87" saturation="1.0" />
+         </effect>
+      </RadioButton>
     </children>
 </Pane>

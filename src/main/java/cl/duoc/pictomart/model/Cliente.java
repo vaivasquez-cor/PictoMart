@@ -5,7 +5,7 @@ import java.util.Date;
 
 public class Cliente {
     private String rut;
-    private String nombre;
+    private String nombreC;
     private String apellido;
     private String correo;
     private String domicilio;
@@ -14,9 +14,9 @@ public class Cliente {
     public Cliente() {
     }
 
-    public Cliente(String rut, String nombre, String apellido, String correo, String domicilio, LocalDate fechaOrden) {
+    public Cliente(String rut, String nombreC, String apellido, String correo, String domicilio, LocalDate fechaOrden) {
         this.rut = rut;
-        this.nombre = nombre;
+        this.nombreC = nombreC;
         this.apellido = apellido;
         this.correo = correo;
         this.domicilio = domicilio;
@@ -31,12 +31,12 @@ public class Cliente {
         this.rut = rut;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getNombreC() {
+        return nombreC;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setNombreC(String nombreC) {
+        this.nombreC = nombreC;
     }
 
     public String getApellido() {
@@ -75,7 +75,7 @@ public class Cliente {
     public String toString() {
         return "Cliente{" +
                 "rut='" + rut + '\'' +
-                ", nombre='" + nombre + '\'' +
+                ", nombre='" + nombreC + '\'' +
                 ", apellido='" + apellido + '\'' +
                 ", correo='" + correo + '\'' +
                 ", domicilio='" + domicilio + '\'' +
