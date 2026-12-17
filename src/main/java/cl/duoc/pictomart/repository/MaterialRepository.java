@@ -48,7 +48,7 @@ public class MaterialRepository {
         boolean resp = false;
         try {
             conexLocal = new Conexion().getCone();
-            String sql = "INSERT INTO material(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,es_acuarelable,ml,tipo_p) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)";
+            String sql = "INSERT INTO material(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,es_acuarelable,ml,tipo_p,fk_rut_cliente) VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)";
             PreparedStatement ps = conexLocal.prepareStatement(sql);
             ps.setString(1, m.getCodigo());
             ps.setString(2, m.getNombre());
@@ -57,19 +57,23 @@ public class MaterialRepository {
             ps.setDouble(5, m.getPrecio());
             ps.setInt(6, m.getStock());
             ps.setString(7, m.getEstado());
+            ps.setString(8,m.getTipo());
+
             if (m instanceof Lapiz l) {
-                ps.setString(8,"LAPIZ");
+                //ps.setString(8,"LAPIZ");
                 ps.setString(9, l.getMina());
                 ps.setBoolean(10, l.isEsAcuarelable());
                 ps.setNull(11, Types.INTEGER);
                 ps.setNull(12,Types.VARCHAR);
             } else if (m instanceof Pintura p) {
-                ps.setString(8,"PINTURA");
+                //ps.setString(8,"PINTURA");
                 ps.setNull(9, Types.VARCHAR);
                 ps.setNull(10,Types.BOOLEAN );
                 ps.setInt(11, p.getMl());
                 ps.setString(12, p.getTipoP());
             }
+            ps.setString(13,m.getCliente().getRut());
+
             int i = ps.executeUpdate();
             if (i == 1) {
                 resp = true;
@@ -88,7 +92,7 @@ public class MaterialRepository {
         boolean resp = false;
         try {
             conexLocal = new Conexion().getCone();
-            String sql = "UPDATE material SET nombre=?,marca=?,calidad=?,precio=?,stock=?,estado=?,tipo=?,mina=?,es_acuarelable=?,ml=?,tipo_p=? WHERE codigo=?";
+            String sql = "UPDATE material SET nombre=?,marca=?,calidad=?,precio=?,stock=?,estado=?,tipo=?,mina=?,es_acuarelable=?,ml=?,tipo_p=?,fk_rut_cliente=? WHERE codigo=?";
             PreparedStatement ps = conexLocal.prepareStatement(sql);
             ps.setString(1,m.getNombre());
             ps.setString(2,m.getMarca());
@@ -96,21 +100,23 @@ public class MaterialRepository {
             ps.setDouble(4,m.getPrecio());
             ps.setInt(5,m.getStock());
             ps.setString(6,m.getEstado());
+            ps.setString(7,m.getTipo());
             if(m instanceof Pintura p){
-                ps.setString(7,"PINTURA");//tipo
+                //ps.setString(7,"PINTURA");//tipo
                 ps.setNull(8, Types.VARCHAR);
                 ps.setNull(9,Types.BOOLEAN);
                 ps.setInt(10,p.getMl());
                 ps.setString(11,p.getTipoP());
 
             }else if (m instanceof Lapiz l){
-                ps.setString(7,"LAPIZ");//tipo
+                //ps.setString(7,"LAPIZ");//tipo
                 ps.setString(8,l.getMina());
                 ps.setBoolean(9,l.isEsAcuarelable());
                 ps.setNull(10,Types.INTEGER);
                 ps.setNull(11,Types.VARCHAR);
             }
-            ps.setString(12,m.getCodigo());
+            ps.setString(12,m.getCliente().getRut());
+            ps.setString(13,m.getCodigo());
             int i = ps.executeUpdate();
             if(i==1){
                 resp = true;
@@ -170,28 +176,38 @@ public class MaterialRepository {
         ArrayList<Material> materiales = new ArrayList<>();
         try {
             conexLocal = new Conexion().getCone();
-            String sql="SELECT * FROM material";
+            String sql="SELECT m.*, c.RUT, c.NOMBRE_CLIENTE, c.APELLIDO, "
+                    + "c.CORREO, c.DOMICILIO, c.fechaOrden "
+                    + "FROM MATERIAL m "
+                    + "INNER JOIN CLIENTE c ON m.FK_RUT_CLIENTE = c.RUT";
             PreparedStatement ps =conexLocal.prepareStatement(sql);
             ResultSet rs=ps.executeQuery();
             while (rs.next()){
                 Material m;
-                String codigo=rs.getString(1);
-                String nombre=rs.getString(2);
-                String marca=rs.getString(3);
-                String calidad=rs.getString(4);
-                double precio=rs.getDouble(5);
-                int stock=rs.getInt(6);
-                String estado= rs.getString(7);
+                Cliente cliente=new Cliente(rs.getString("RUT"),
+                        rs.getString("NOMBRE_CLIENTE"),rs.getString("APELLIDO"),rs.getString("CORREO"),rs.getString("DOMICILIO"),
+                        rs.getDate("fechaOrden").toLocalDate());
+                //cliente.setRut(rs.getString("FK_RUT_CLIENTE"));
 
-                String tipo = rs.getString(8);
+
+
+                String codigo=rs.getString("CODIGO");
+                String nombre=rs.getString("NOMBRE");
+                String marca=rs.getString("MARCA");
+                String calidad=rs.getString("CALIDAD");
+                double precio=rs.getDouble("PRECIO");
+                int stock=rs.getInt("STOCK");
+                String estado= rs.getString("ESTADO");
+                String tipo = rs.getString("TIPO");
+
                 if(tipo.equals("LAPIZ")){
-                    String mina=rs.getString(9);
-                    boolean esAcuarelable=rs.getBoolean(10);
-                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,tipo,estado,mina,esAcuarelable);
+                    String mina=rs.getString("MINA");
+                    boolean esAcuarelable=rs.getBoolean("ES_ACUARELABLE");
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,tipo,estado,cliente,mina,esAcuarelable);
                 }else {
                     int ml=rs.getInt(11);
                     String tipoP=rs.getString(12);
-                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,tipo,estado,ml,tipoP);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,cliente,ml,tipoP);
 
                 }
                 materiales.add(m);
@@ -212,7 +228,9 @@ public class MaterialRepository {
             ps.setString(1,codigo);
             ResultSet rs=ps.executeQuery();
             while (rs.next()){
-                //String codigo=rs.getString(1);
+                Cliente cliente=new Cliente();
+                cliente.setRut(rs.getString("FK_RUT_CLIENTE"));
+
                 String nombre=rs.getString(2);
                 String marca=rs.getString(3);
                 String calidad=rs.getString(4);
@@ -224,11 +242,11 @@ public class MaterialRepository {
                 if(tipo.equals("LAPIZ")){
                     String mina=rs.getString(9);
                     boolean esAcuarelable=rs.getBoolean(10);
-                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,esAcuarelable);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,cliente,mina,esAcuarelable);
                 }else {
                     int ml=rs.getInt(11);
                     String tipoP=rs.getString(12);
-                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,cliente,ml,tipoP);
                 }
             }
         } catch (Exception ex) {
@@ -247,6 +265,9 @@ public class MaterialRepository {
             //ps.setString(8, tipo);
             ResultSet rs = ps.executeQuery();
             while (rs.next()) {
+                Cliente cliente=new Cliente();
+                cliente.setRut(rs.getString("FK_RUT_CLIENTE"));
+
                 String codigo = rs.getString(1);
                 String nombre = rs.getString(2);
                 String marca = rs.getString(3);
@@ -255,11 +276,12 @@ public class MaterialRepository {
                 int stock = rs.getInt(6);
                 String estado = rs.getString(7);
 
+
                 //String tipo = rs.getString(8);
                 if (tipo.equals("LAPIZ")) {
                     String mina = rs.getString(9);
                     boolean esAcuarelable = rs.getBoolean(10);
-                    m = new Lapiz(codigo, nombre, marca, calidad, precio, stock, estado,tipo, mina, esAcuarelable);
+                    m = new Lapiz(codigo, nombre, marca, calidad, precio, stock, estado,tipo,cliente, mina, esAcuarelable);
                 }
             }
         } catch (Exception ex) {
@@ -279,6 +301,9 @@ public class MaterialRepository {
             ResultSet rs=ps.executeQuery();
             while (rs.next()){
                 Material m;
+                Cliente cliente=new Cliente();
+                cliente.setRut(rs.getString("FK_RUT_CLIENTE"));
+
                 String codigo=rs.getString(1);
                 String nombre=rs.getString(2);
                 String marca=rs.getString(3);
@@ -291,7 +316,7 @@ public class MaterialRepository {
                 if(tipo.equals("LAPIZ")){
                     String mina=rs.getString(9);
                     boolean esAcuarelable=rs.getBoolean(10);
-                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,mina,esAcuarelable);
+                    m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,cliente,mina,esAcuarelable);
                     materiales.add(m);
                 }/*else {
                     int ml=rs.getInt(11);
@@ -317,6 +342,9 @@ public class MaterialRepository {
             ResultSet rs=ps.executeQuery();
             while (rs.next()){
                 Material m;
+                Cliente cliente=new Cliente();
+                cliente.setRut(rs.getString("FK_RUT_CLIENTE"));
+
                 String codigo=rs.getString(1);
                 String nombre=rs.getString(2);
                 String marca=rs.getString(3);
@@ -329,7 +357,7 @@ public class MaterialRepository {
                 if(tipo.equals("PINTURA")){
                     int ml=rs.getInt(11);
                     String tipoP=rs.getString(12);
-                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
+                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,cliente,ml,tipoP);
                     materiales.add(m);
                 }/*else {
                     String mina=rs.getString(9);

@@ -17,7 +17,15 @@ public class Pintura extends Material {
         return ml;
     }
 
+    public static final int ML_MINIMO=20;
+    public static final int ML_MAXIMO=100;
+
     public void setMl(int ml) {
+        if (ml<ML_MINIMO || ml> ML_MAXIMO){
+            throw new IllegalArgumentException(
+                    "Los ml deben estar entre 20 u 100 maximo"
+            );
+        }
         this.ml = ml;
     }
 
@@ -36,9 +44,18 @@ public class Pintura extends Material {
                 ", tipoP='" + tipoP + '\'' +
                 '}';
     }
+    public static final double PRECIO_BASE = 2500;
 
     @Override
     public double calcularPrecio() {
-        return super.precio=2500;
+        double total = PRECIO_BASE;
+        if ("OLEO".equals(tipoP)) {
+            total = total * 1.20;
+        }
+        if (ml > 20) {
+            total = total + (ml - 20) * 60;
+        }
+        precio = total;
+        return precio;
     }
 }

@@ -36,9 +36,20 @@ public class Lapiz extends Material{
                 ", es_acuarelable='" + esAcuarelable + '\'' +
                 '}';
     }
-
+    public static final double PRECIO_BASE = 1500;
     @Override
     public double calcularPrecio() {
-        return super.precio=1500;
+        double total = PRECIO_BASE;
+        if (esAcuarelable) {
+            total = total * 1.10;
+        } else if ("DURA".equals(mina)) {
+            total = total - 250;
+        } else if ("CREMOSA".equals(mina)) {
+            total = total + 500;
+        }
+        precio = total;
+        return precio;
     }
+
+
 }

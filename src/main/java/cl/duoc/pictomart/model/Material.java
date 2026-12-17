@@ -2,7 +2,7 @@ package cl.duoc.pictomart.model;
 
 
 
-public abstract class Material {
+public abstract class Material implements CalcularEnvio {
     protected String codigo ;
     protected String nombre;
     protected String marca;
@@ -10,8 +10,9 @@ public abstract class Material {
     protected double precio;
     protected int stock;
     protected String estado;
-    protected String tipo;
     protected Cliente cliente;
+    protected String tipo;
+
 
     public Material() {
     }
@@ -116,4 +117,14 @@ public abstract class Material {
     }
 
     public abstract double calcularPrecio ();
+
+    @Override
+    public double calcularCostoConEnvio() {
+        double CalcularEnvio=calcularPrecio()+ ENVIO;
+        return CalcularEnvio;
+
+    }
+
+
+
 }

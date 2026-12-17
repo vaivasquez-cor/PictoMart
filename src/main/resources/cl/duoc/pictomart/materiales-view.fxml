@@ -61,7 +61,7 @@
                                 <TextField fx:id="textFieldNombre" layoutX="187.0" layoutY="154.0" />
                                 <TextField fx:id="textFieldMarca" layoutX="187.0" layoutY="231.0" />
                                 <TextField fx:id="textFieldStock" layoutX="198.0" layoutY="302.0" />
-                                <TextField fx:id="textFieldPrecio" layoutX="426.0" layoutY="452.0" />
+                                <TextField fx:id="textFieldPrecio" disable="true" layoutX="426.0" layoutY="452.0" />
                                 <CheckBox fx:id="checkEsAcuarelable" layoutX="1069.0" layoutY="171.0" mnemonicParsing="false" text="CheckBox" />
                                 <ComboBox fx:id="comboBoxEstado" layoutX="232.0" layoutY="563.0" prefWidth="150.0" />
                                 <ComboBox fx:id="comboBoxTm" layoutX="204.0" layoutY="376.0" prefWidth="150.0" />
@@ -71,6 +71,8 @@
                                 <Button fx:id="buttonRegistrarM" layoutX="962.0" layoutY="423.0" mnemonicParsing="false" onAction="#registrarMaterial" text="Registrar" />
                         <ComboBox fx:id="comboBoxC" layoutX="14.0" layoutY="452.0" prefWidth="150.0" />
                         <Line endX="122.5" endY="614.5" layoutX="232.0" layoutY="7.0" opacity="0.13" startX="121.0" startY="-7.5" translateX="275.0" />
+                        <TextField fx:id="textFieldAsigR" layoutX="787.0" layoutY="270.0" />
+                        <Label layoutX="787.0" layoutY="248.0" text="Rut del cliente" />
                             </children>
                         </Pane>
                     </content>
@@ -79,26 +81,27 @@
                     <content>
                         <Pane prefHeight="628.0" prefWidth="1128.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
                             <children>
-                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="141.0" prefWidth="1259.0">
+                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="489.0" prefWidth="1254.0">
                                     <columns>
-                              <TableColumn fx:id="tableColumnRut" prefWidth="81.0" text="Rut" />
-                              <TableColumn fx:id="tableColumnNombreC" prefWidth="71.0" text="Nombre" />
-                              <TableColumn fx:id="tableColumnApellido" prefWidth="57.0" text="Apellido" />
-                              <TableColumn fx:id="tableColumnCorreo" prefWidth="55.0" text="Correo" />
+                              <TableColumn fx:id="tableColumnRut" prefWidth="72.0" text="Rut" />
+                              <TableColumn fx:id="tableColumnNombreC" prefWidth="66.0" text="Nombre" />
+                              <TableColumn fx:id="tableColumnApellido" prefWidth="63.0" text="Apellido" />
+                              <TableColumn fx:id="tableColumnCorreo" prefWidth="63.0" text="Correo" />
                               <TableColumn fx:id="tableColumnDomicilio" prefWidth="76.0" text="Domicilio" />
                               <TableColumn fx:id="tableColumnFechaO" prefWidth="75.0" text="Fecha orden" />
                                               <TableColumn fx:id="tableColumnCodigo" prefWidth="49.0" text="Codigo" />
                                         <TableColumn fx:id="tableColumnNombre" text="Nombre" />
-                              <TableColumn fx:id="tableColumnMarca" prefWidth="84.0" text="Marca" />
-                              <TableColumn fx:id="tableColumnCalidad" prefWidth="75.0" text="Calidad" />
-                              <TableColumn fx:id="tableColumnPrecio" prefWidth="59.0" text="Precio" />
-                              <TableColumn fx:id="tableColumnStock" prefWidth="61.0" text="Stock" />
-                              <TableColumn fx:id="tableColumnEstado" prefWidth="74.0" text="Estado" />
-                              <TableColumn fx:id="tableColumnTipo" prefWidth="76.0" text="Tipo" />
-                              <TableColumn fx:id="tableColumnMina" prefWidth="55.0" text="Mina" />
-                              <TableColumn fx:id="tableColumnEsAc" prefWidth="91.0" text="es_acuarelable" />
-                              <TableColumn fx:id="tableColumnMl" prefWidth="56.0" text="ml" />
-                              <TableColumn fx:id="tableColumnTipoP" prefWidth="82.0" text="TipoP" />
+                              <TableColumn fx:id="tableColumnMarca" prefWidth="61.0" text="Marca" />
+                              <TableColumn fx:id="tableColumnCalidad" prefWidth="68.0" text="Calidad" />
+                              <TableColumn fx:id="tableColumnPrecio" prefWidth="71.0" text="Precio" />
+                              <TableColumn fx:id="tableColumnStock" prefWidth="73.0" text="Stock" />
+                              <TableColumn fx:id="tableColumnEstado" prefWidth="65.0" text="Estado" />
+                              <TableColumn fx:id="tableColumnTipo" prefWidth="48.0" text="Tipo" />
+                              <TableColumn fx:id="tableColumnMina" prefWidth="46.0" text="Mina" />
+                              <TableColumn fx:id="tableColumnEsAc" prefWidth="88.0" text="es_acuarelable" />
+                              <TableColumn fx:id="tableColumnMl" minWidth="0.0" prefWidth="46.0" text="ml" />
+                              <TableColumn fx:id="tableColumnTipoP" prefWidth="75.0" text="TipoP" />
+                              <TableColumn fx:id="tableColumnPrecioEnvio" editable="false" prefWidth="90.0" resizable="false" sortable="false" text="Con envio" />
                                     </columns>
                                 </TableView>
                                 <TextField fx:id="textFieldBuscarM" layoutX="21.0" layoutY="34.0" />
@@ -106,24 +109,7 @@
                         <Button fx:id="buttonListarT" layoutX="250.0" layoutY="34.0" mnemonicParsing="false" onAction="#listarTodoTMateriales" text="Listar" />
                         <Button fx:id="buttonEliminarM" layoutX="348.0" layoutY="35.0" mnemonicParsing="false" onAction="#eliminarMaterial" text="Eliminar" />
                                 <Button fx:id="buttonModificarM" layoutX="442.0" layoutY="36.0" mnemonicParsing="false" onAction="#modificarMaterial" text="Modificar" />
-                        <Line endX="100.0" fill="#dad0d0" layoutX="636.0" layoutY="101.0" rotate="90.0" scaleX="10.0" startX="-100.0" stroke="#bcb2b2" />
-                        <TableView fx:id="tableViewTablaMC2" layoutY="287.0" prefHeight="141.0" prefWidth="1259.0">
-                           <columns>
-                              <TableColumn fx:id="tableColumnRut1" prefWidth="81.0" text="Rut" />
-                              <TableColumn fx:id="tableColumnCodigo1" prefWidth="49.0" text="Codigo" />
-                              <TableColumn fx:id="tableColumnNombre1" text="Nombre" />
-                              <TableColumn fx:id="tableColumnMarca1" prefWidth="84.0" text="Marca" />
-                              <TableColumn fx:id="tableColumnCalidad1" prefWidth="75.0" text="Calidad" />
-                              <TableColumn fx:id="tableColumnPrecio1" prefWidth="59.0" text="Precio" />
-                              <TableColumn fx:id="tableColumnStock1" prefWidth="61.0" text="Stock" />
-                              <TableColumn fx:id="tableColumnEstado1" prefWidth="74.0" text="Estado" />
-                              <TableColumn fx:id="tableColumnTipo1" prefWidth="76.0" text="Tipo" />
-                              <TableColumn fx:id="tableColumnMina1" prefWidth="55.0" text="Mina" />
-                              <TableColumn fx:id="tableColumnEsAc1" prefWidth="91.0" text="es_acuarelable" />
-                              <TableColumn fx:id="tableColumnMl1" prefWidth="56.0" text="ml" />
-                              <TableColumn fx:id="tableColumnTipoP1" prefWidth="82.0" text="TipoP" />
-                           </columns>
-                        </TableView>
+                        <Line endX="100.0" fill="#dad0d0" layoutX="636.0" layoutY="150.0" rotate="90.0" scaleX="10.0" startX="-50.0" stroke="#bcb2b2" />
                             </children>
                         </Pane>
                     </content>
