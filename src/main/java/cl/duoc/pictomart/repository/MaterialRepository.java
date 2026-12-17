@@ -22,7 +22,7 @@ public class MaterialRepository {
         boolean resp = false;
         try {
             conexLocal = new Conexion().getCone();
-            String sql = "INSERT INTO cliente (rut,nombre,apellido,correo,domicilio,fechaOrden) VALUES(?,?,?,?,?,?)";
+            String sql = "INSERT INTO cliente (rut,nombre_cliente,apellido,correo,domicilio,fechaOrden) VALUES(?,?,?,?,?,?)";
             PreparedStatement ps = conexLocal.prepareStatement(sql);
             ps.setString(1, c.getRut());
             ps.setString(2, c.getNombreC());
@@ -255,42 +255,6 @@ public class MaterialRepository {
             conexLocal.close();
             }return m ;
     }
-    public Material obtenersoloLapiz(String tipo) throws SQLException {
-        Material m = null;
-        try {
-            conexLocal = new Conexion().getCone();
-            String sql = "SELECT * FROM material WHERE tipo= ?";
-            PreparedStatement ps = conexLocal.prepareStatement(sql);
-
-            //ps.setString(8, tipo);
-            ResultSet rs = ps.executeQuery();
-            while (rs.next()) {
-                Cliente cliente=new Cliente();
-                cliente.setRut(rs.getString("FK_RUT_CLIENTE"));
-
-                String codigo = rs.getString(1);
-                String nombre = rs.getString(2);
-                String marca = rs.getString(3);
-                String calidad = rs.getString(4);
-                double precio = rs.getDouble(5);
-                int stock = rs.getInt(6);
-                String estado = rs.getString(7);
-
-
-                //String tipo = rs.getString(8);
-                if (tipo.equals("LAPIZ")) {
-                    String mina = rs.getString(9);
-                    boolean esAcuarelable = rs.getBoolean(10);
-                    m = new Lapiz(codigo, nombre, marca, calidad, precio, stock, estado,tipo,cliente, mina, esAcuarelable);
-                }
-            }
-        } catch (Exception ex) {
-            System.err.println(ex.getMessage());
-        } finally {
-            conexLocal.close();
-        }
-        return m;
-    }
 
     public ArrayList<Material> obtenerMaterialesLapices() throws SQLException {
         ArrayList<Material> materiales = new ArrayList<>();
@@ -318,12 +282,7 @@ public class MaterialRepository {
                     boolean esAcuarelable=rs.getBoolean(10);
                     m=new Lapiz(codigo,nombre,marca,calidad,precio,stock,estado,tipo,cliente,mina,esAcuarelable);
                     materiales.add(m);
-                }/*else {
-                    int ml=rs.getInt(11);
-                    String tipoP=rs.getString(12);
-                    m=new Pintura(codigo,nombre,marca,calidad,precio,stock,estado,tipo,ml,tipoP);
-
-                }*/
+                }
 
             }
 
@@ -373,6 +332,19 @@ public class MaterialRepository {
             conexLocal.close();
         }return materiales;
     }
+
+    public boolean descontarStock(String codigo, int cantidad) throws SQLException {
+        String sql = "UPDATE MATERIAL SET STOCK = STOCK - ? WHERE CODIGO = ? AND STOCK >= ?";
+
+        try (Connection con = new Conexion().getCone();
+             PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setInt(1, cantidad);
+            ps.setString(2, codigo);
+            ps.setInt(3, cantidad);
+            return ps.executeUpdate() == 1;
+        }
+    }
+
 
     }
 

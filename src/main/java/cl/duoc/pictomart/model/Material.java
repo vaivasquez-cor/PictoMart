@@ -124,7 +124,23 @@ public abstract class Material implements CalcularEnvio {
         return CalcularEnvio;
 
     }
+    public abstract int getMinimoEnvio();
+    public abstract int getMaximoCompra();
 
+    public void validarCompra(int cantidad, boolean conEnvio) {
+        if (cantidad <= 0) {
+            throw new IllegalArgumentException("La cantidad debe ser mayor a 0");
+        }
+        if (cantidad > stock) {
+            throw new IllegalArgumentException("Solo hay " + stock + " en stock");
+        }
+        if (cantidad > getMaximoCompra()) {
+            throw new IllegalArgumentException("El máximo de compra es " + getMaximoCompra());
+        }
+        if (conEnvio && cantidad < getMinimoEnvio()) {
+            throw new IllegalArgumentException("El mínimo para envío es " + getMinimoEnvio());
+        }
+    }
 
 
 }

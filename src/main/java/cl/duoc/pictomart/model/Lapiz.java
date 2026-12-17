@@ -41,7 +41,7 @@ public class Lapiz extends Material{
     public double calcularPrecio() {
         double total = PRECIO_BASE;
         if (esAcuarelable) {
-            total = total * 1.10;
+            total = total * 1.010;
         } else if ("DURA".equals(mina)) {
             total = total - 250;
         } else if ("CREMOSA".equals(mina)) {
@@ -50,6 +50,8 @@ public class Lapiz extends Material{
         precio = total;
         return precio;
     }
+    @Override public int getMinimoEnvio() { return 10; }
+    @Override public int getMaximoCompra() { return 800; }
 
 
 }

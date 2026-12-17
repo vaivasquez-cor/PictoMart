@@ -76,6 +76,9 @@ public class MaterialController {
     @FXML public TextField textFieldAsigR;
 
     @FXML public TableColumn<Material,Double> tableColumnPrecioEnvio;
+    @FXML public TextField textFieldCantidad;
+    @FXML public Button comprarMaterial;
+    @FXML public CheckBox checkEnvio;
     //@FXML public TableView tableViewTablaMC2;
 
     @FXML
@@ -118,7 +121,6 @@ public class MaterialController {
     }
     public void paleta(){
         if(radioButtonLapiz.isSelected()){
-            labelMessage.setText("amarillo");
 
             String tipo=tableColumnTipo.getText();
             try {
@@ -139,11 +141,8 @@ public class MaterialController {
             } catch (Exception ex) {
                 mostrarMensaje(ex.getMessage());
             }
-
-
-
         } else if (radioButtonPintura.isSelected()) {
-            labelMessage.setText("azul");
+
             tableColumnCodigo.setCellValueFactory(new PropertyValueFactory<>("codigo"));
             tableColumnNombre.setCellValueFactory(new PropertyValueFactory<>("nombre"));
             tableColumnMarca.setCellValueFactory(new PropertyValueFactory<>("marca"));
@@ -166,8 +165,37 @@ public class MaterialController {
             tableViewTablaMC.setItems(data);
 
         } else if (radioButtonTodos.isSelected()) {
-            labelMessage.setText("rojo");
+
             cargarTabla();
+        }
+    }
+
+
+    @FXML protected void comprarMaterial() {
+        try {
+            Material m = tableViewTablaMC.getSelectionModel().getSelectedItem();
+            if (m == null) {
+                mostrarMensaje("Seleccione un material en la tabla");
+                return;
+            }
+
+            int cantidad = Integer.parseInt(textFieldCantidad.getText().trim());
+            boolean conEnvio = checkEnvio.isSelected();
+            m.validarCompra(cantidad, conEnvio);
+
+            double unitario = conEnvio ? m.calcularCostoConEnvio() : m.getPrecio();
+
+            if (new MaterialRepository().descontarStock(m.getCodigo(), cantidad)) {
+                mostrarMensaje("Compra realizada. Total: " + (unitario * cantidad));
+                textFieldCantidad.clear();
+                cargarTabla();
+            } else {
+                mostrarMensaje("No se pudo realizar la compra");
+            }
+        } catch (NumberFormatException ex) {
+            mostrarMensaje("Ingrese una cantidad válida");
+        } catch (Exception ex) {
+            mostrarMensaje(ex.getMessage());
         }
     }
 
@@ -274,7 +302,7 @@ public class MaterialController {
             Material mat;
                 if (tipo.equals("PINTURA")){
                 if (codigo.length()!=3 && !codigo.startsWith("P")){
-                    labelMessage.setText("Nooooo");
+                    labelMessage.setText("Codigo para pintura empieza con P y tiene 3 digitos!");
                     return;
                 }
                 int ml= Integer.parseInt(textFieldMl.getText().trim());
@@ -294,7 +322,7 @@ public class MaterialController {
 
             } else if (tipo.equals("LAPIZ")) {
                 if (codigo.length()!=4 &&  !codigo.startsWith("L")){
-                    labelMessage.setText("Nooooo");
+                    labelMessage.setText("Codigo para lapiz empieza con L y tiene 4 digitos!");
                     return;
                 }
 
@@ -329,11 +357,12 @@ public class MaterialController {
 
     }
     @FXML protected void registrarCliente(){
+        if (textFieldRut.getText().isBlank() ||textFieldNombreC.getText().isBlank() || textFieldApellido.getText().isBlank() || textFieldCorreo.getText().isBlank() || textFieldDomicilio.getText().isBlank()){
+            labelMessage.setText("Complete todos los campos para continuar");
+            return;
+        }
         try {
-            if (textFieldNombre.getText().isBlank() || textFieldApellido.getText().isBlank() || textFieldCorreo.getText().isBlank() || textFieldDomicilio.getText().isBlank()){
-                labelMessage.setText("Complete todos los campos para continuar");
-                return;
-            }
+
 
             String rut= textFieldRut.getText();
             if (rut.length()!=9){
@@ -412,6 +441,7 @@ public class MaterialController {
             }
 
 
+
             Cliente cliente=new Cliente();
 
             cliente.setRut(textFieldAsigR.getText().trim());
@@ -421,7 +451,7 @@ public class MaterialController {
             Material mat;
             if (tipo.equals("PINTURA")) {
                 if (codigo.length() != 3 && !codigo.startsWith("P")) {
-                    labelMessage.setText("Nooooo");
+                    labelMessage.setText("Codigo de pintura tiene que ser de 3 digitos y empezar con P");
                     return;
                 }
                 int ml = Integer.parseInt(textFieldMl.getText());
@@ -438,7 +468,7 @@ public class MaterialController {
 
             } else if (tipo.equals("LAPIZ")) {
                 if (codigo.length() != 4 && !codigo.startsWith("L")) {
-                    labelMessage.setText("Nooooo");
+                    labelMessage.setText("Codigo de lapiz tiene que ser de 4 digitos y empezar con LO");
                     return;
                 }
 

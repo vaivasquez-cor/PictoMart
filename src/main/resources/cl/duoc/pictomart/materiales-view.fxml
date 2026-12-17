@@ -55,14 +55,14 @@
                                 <Label layoutX="780.0" layoutY="127.0" text="ml" />
                                 <Label layoutX="780.0" layoutY="46.0" text="Tipo de pintura" />
                                 <Label layoutX="1065.0" layoutY="38.0" text="Mina" />
-                                <Label layoutX="1065.0" layoutY="136.0" text="Es acuarelable?" />
+                                <Label layoutX="1103.0" layoutY="171.0" text="Es acuarelable?" />
                                 <Label layoutX="218.0" layoutY="338.0" text="Tipo de material" />
                                 <TextField fx:id="textFieldCodigo" layoutX="182.0" layoutY="71.0" />
                                 <TextField fx:id="textFieldNombre" layoutX="187.0" layoutY="154.0" />
                                 <TextField fx:id="textFieldMarca" layoutX="187.0" layoutY="231.0" />
                                 <TextField fx:id="textFieldStock" layoutX="198.0" layoutY="302.0" />
                                 <TextField fx:id="textFieldPrecio" disable="true" layoutX="426.0" layoutY="452.0" />
-                                <CheckBox fx:id="checkEsAcuarelable" layoutX="1069.0" layoutY="171.0" mnemonicParsing="false" text="CheckBox" />
+                                <CheckBox fx:id="checkEsAcuarelable" layoutX="1069.0" layoutY="171.0" mnemonicParsing="false" />
                                 <ComboBox fx:id="comboBoxEstado" layoutX="232.0" layoutY="563.0" prefWidth="150.0" />
                                 <ComboBox fx:id="comboBoxTm" layoutX="204.0" layoutY="376.0" prefWidth="150.0" />
                                 <ComboBox fx:id="comboBoxTipoP" layoutX="780.0" layoutY="71.0" prefWidth="150.0" />
@@ -81,7 +81,7 @@
                     <content>
                         <Pane prefHeight="628.0" prefWidth="1128.0" style="-fx-background-color: #F3F0EB; -fx-border-color: black;">
                             <children>
-                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="489.0" prefWidth="1254.0">
+                                <TableView fx:id="tableViewTablaMC" layoutX="6.0" layoutY="81.0" prefHeight="323.0" prefWidth="1254.0">
                                     <columns>
                               <TableColumn fx:id="tableColumnRut" prefWidth="72.0" text="Rut" />
                               <TableColumn fx:id="tableColumnNombreC" prefWidth="66.0" text="Nombre" />
@@ -104,12 +104,15 @@
                               <TableColumn fx:id="tableColumnPrecioEnvio" editable="false" prefWidth="90.0" resizable="false" sortable="false" text="Con envio" />
                                     </columns>
                                 </TableView>
-                                <TextField fx:id="textFieldBuscarM" layoutX="21.0" layoutY="34.0" />
+                                <TextField fx:id="textFieldBuscarM" layoutX="21.0" layoutY="34.0" promptText="Buscar codigo" />
                                 <Button fx:id="buttonBuscarT" layoutX="177.0" layoutY="34.0" mnemonicParsing="false" onAction="#buscarMaterial" text="Buscar" />
                         <Button fx:id="buttonListarT" layoutX="250.0" layoutY="34.0" mnemonicParsing="false" onAction="#listarTodoTMateriales" text="Listar" />
                         <Button fx:id="buttonEliminarM" layoutX="348.0" layoutY="35.0" mnemonicParsing="false" onAction="#eliminarMaterial" text="Eliminar" />
                                 <Button fx:id="buttonModificarM" layoutX="442.0" layoutY="36.0" mnemonicParsing="false" onAction="#modificarMaterial" text="Modificar" />
                         <Line endX="100.0" fill="#dad0d0" layoutX="636.0" layoutY="150.0" rotate="90.0" scaleX="10.0" startX="-50.0" stroke="#bcb2b2" />
+                        <TextField fx:id="textFieldCantidad" layoutX="21.0" layoutY="520.0" promptText="Cantidad" />
+                        <CheckBox fx:id="checkEnvio" layoutX="214.0" layoutY="524.0" mnemonicParsing="false" text="Envio a domicilio" />
+                        <Button fx:id="comprarMaterial" layoutX="354.0" layoutY="520.0" mnemonicParsing="false" onAction="#comprarMaterial" text="Comprar" />
                             </children>
                         </Pane>
                     </content>

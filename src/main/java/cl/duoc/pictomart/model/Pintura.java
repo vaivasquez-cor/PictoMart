@@ -9,7 +9,7 @@ public class Pintura extends Material {
 
     public Pintura(String codigo, String nombre, String marca, String calidad, double precio, int stock, String estado, String tipo, Cliente cliente, int ml, String tipoP) {
         super(codigo, nombre, marca, calidad, precio, stock, estado, tipo, cliente);
-        this.ml = ml;
+        setMl(ml);
         this.tipoP = tipoP;
     }
 
@@ -58,4 +58,7 @@ public class Pintura extends Material {
         precio = total;
         return precio;
     }
+    @Override public int getMinimoEnvio() { return 8; }
+    @Override public int getMaximoCompra() { return 500; }
+
 }
